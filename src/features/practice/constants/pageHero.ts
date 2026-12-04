@@ -131,7 +131,7 @@ const pageHeroConfig: PageHeroConfig = {
       heroSlide(
         'prices-wellness',
         'prices',
-        undefined,
+        'pricesText',
         '/images/carousel/prices/01-wellness-still-life.webp',
       ),
     ],

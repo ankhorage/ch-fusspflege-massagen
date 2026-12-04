@@ -31,6 +31,8 @@ export const resources = {
         'Eine Auszeit für Körper und Geist: klassisch-intuitive Körpermassage, Fussreflexzonenmassage, Rückenmassage und Lymphdrainage über die Füsse.',
       visitsText:
         'Mobile Fusspflege bei Ihnen zu Hause, besonders auch für Senioren. Bitte rufen Sie mich an, um Einsatzgebiet, Termin und Kosten zu besprechen.',
+      pricesText:
+        'Eine Übersicht der Behandlungen und Preise. Gerne berate ich Sie persönlich zur passenden Pflege.',
       giftsText:
         'Machen Sie jemandem eine Freude. Verschenken Sie einen Gutschein für Fusspflege, Manicure oder Massage. Gerne bespreche ich die Details telefonisch.',
       aboutText:
@@ -174,6 +176,8 @@ export const resources = {
         'Time out for body and mind: classic intuitive body massage, foot reflexology, back massage and lymphatic drainage via the feet.',
       visitsText:
         'Mobile foot care in your own home, especially for seniors. Please call to discuss the service area, appointment and costs.',
+      pricesText:
+        'An overview of treatments and prices. I will be happy to advise you personally on the right care.',
       giftsText:
         'Make someone happy with a gift voucher for foot care, manicure or massage. Please call to discuss the details.',
       aboutText:

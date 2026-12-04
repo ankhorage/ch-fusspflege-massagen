@@ -867,6 +867,8 @@ footer p {
   background: linear-gradient(135deg, var(--soft), var(--art));
 }
 .page-hero-content {
+  position: relative;
+  z-index: 1;
   display: grid;
   align-items: center;
   box-sizing: border-box;
@@ -929,6 +931,6 @@ footer p {
     height: 360px;
   }
   .page-hero-content {
-    padding: 32px 20px;
+    padding: 32px 76px;
   }
 }
