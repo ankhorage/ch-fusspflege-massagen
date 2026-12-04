@@ -1,0 +1,1132 @@
+{
+  "packageName": "Fusspflege & Massagen",
+  "packageId": "ch-fusspflege-massagen",
+  "description": "Bilingual practice website for foot care, manicure and massage in Wiesendangen.",
+  "productDocumentation": null,
+  "collaborators": true,
+  "donation": {
+    "account": "ankhorage"
+  },
+  "badges": [
+    {
+      "id": "npm",
+      "label": "npm",
+      "value": "v0.1.0",
+      "color": "cb3837"
+    },
+    {
+      "id": "runtime",
+      "label": "runtime",
+      "value": "bun",
+      "color": "f59e0b"
+    },
+    {
+      "id": "typescript",
+      "label": "typescript",
+      "value": "strict",
+      "color": "2563eb"
+    },
+    {
+      "id": "eslint",
+      "label": "eslint",
+      "value": "checked",
+      "color": "0a7f3f"
+    },
+    {
+      "id": "prettier",
+      "label": "prettier",
+      "value": "checked",
+      "color": "0a7f3f"
+    },
+    {
+      "id": "build",
+      "label": "build",
+      "value": "checked",
+      "color": "0a7f3f"
+    },
+    {
+      "id": "docs",
+      "label": "paradox",
+      "value": "canonical",
+      "color": "0a7f3f"
+    }
+  ],
+  "usage": {
+    "packageName": "ch-fusspflege-massagen",
+    "command": null
+  },
+  "usageEntries": [],
+  "exampleCount": 0,
+  "findings": [],
+  "config": null,
+  "entrypoints": [
+    "src/app/[locale]/[[...slug]]/page.tsx",
+    "src/app/[locale]/layout.tsx"
+  ],
+  "modules": [
+    {
+      "path": ".next/types/validator.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        ".next/types/routes.d.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/app/[locale]/[[...slug]]/page.tsx",
+      "isEntrypoint": true,
+      "dependencies": [
+        "src/features/practice/components/Controls.tsx",
+        "src/features/practice/components/PageHero.tsx",
+        "src/features/practice/components/PracticeImage.tsx",
+        "src/features/practice/components/PracticeNavigation.tsx",
+        "src/features/practice/components/PriceTable.tsx",
+        "src/features/practice/components/Reveal.tsx",
+        "src/features/practice/components/TreatmentDetails.tsx",
+        "src/features/practice/constants/catalogue.ts",
+        "src/features/practice/constants/pageHero.ts",
+        "src/features/practice/getTranslationAsync.ts"
+      ],
+      "exports": [
+        "default",
+        "generateStaticParams"
+      ]
+    },
+    {
+      "path": "src/app/[locale]/layout.tsx",
+      "isEntrypoint": true,
+      "dependencies": [
+        "src/features/practice/components/Theme.tsx"
+      ],
+      "exports": [
+        "default",
+        "generateStaticParams",
+        "metadata"
+      ]
+    },
+    {
+      "path": "src/features/practice/components/BraceTreatment.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/practice/components/PracticeImage.tsx"
+      ],
+      "exports": [
+        "default"
+      ]
+    },
+    {
+      "path": "src/features/practice/components/Controls.tsx",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "default"
+      ]
+    },
+    {
+      "path": "src/features/practice/components/PageHero.tsx",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "default",
+        "PageHeroSlide"
+      ]
+    },
+    {
+      "path": "src/features/practice/components/PracticeImage.tsx",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "default"
+      ]
+    },
+    {
+      "path": "src/features/practice/components/PracticeNavigation.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/practice/constants/catalogue.ts"
+      ],
+      "exports": [
+        "default"
+      ]
+    },
+    {
+      "path": "src/features/practice/components/PriceTable.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/practice/constants/catalogue.ts"
+      ],
+      "exports": [
+        "default"
+      ]
+    },
+    {
+      "path": "src/features/practice/components/Reveal.tsx",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "default"
+      ]
+    },
+    {
+      "path": "src/features/practice/components/Theme.tsx",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "default"
+      ]
+    },
+    {
+      "path": "src/features/practice/components/TreatmentDetails.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/practice/components/BraceTreatment.tsx",
+        "src/features/practice/components/PracticeImage.tsx"
+      ],
+      "exports": [
+        "default"
+      ]
+    },
+    {
+      "path": "src/features/practice/constants/catalogue.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "getRouteHref",
+        "Locale",
+        "navigation",
+        "practice",
+        "RouteKey",
+        "routes",
+        "services"
+      ]
+    },
+    {
+      "path": "src/features/practice/constants/pageHero.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/practice/constants/catalogue.ts",
+        "src/features/practice/constants/translations.ts"
+      ],
+      "exports": [
+        "pageHeroConfig",
+        "PageHeroConfig"
+      ]
+    },
+    {
+      "path": "src/features/practice/constants/translations.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "resources"
+      ]
+    },
+    {
+      "path": "src/features/practice/getTranslationAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/practice/constants/translations.ts"
+      ],
+      "exports": [
+        "getTranslationAsync"
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "name": "default",
+      "title": null,
+      "description": "Render the localized document and theme provider.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/app/[locale]/layout.tsx",
+      "sourceLocation": {
+        "filePath": "src/app/[locale]/layout.tsx",
+        "line": 16,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/app/[locale]/[[...slug]]/page.tsx",
+        "src/app/[locale]/layout.tsx"
+      ],
+      "relatedSymbols": [],
+      "signatures": [
+        {
+          "label": "({\n  children,\n  params,\n}: { children: ReactNode; params: Promise<{ locale: string; }>; }) => Promise<import(\"react\").JSX.Element>",
+          "parameters": [
+            {
+              "name": "{\n  children,\n  params,\n}",
+              "type": "{ children: ReactNode; params: Promise<{ locale: string; }>; }",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "Promise<import(\"react\").JSX.Element>",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "generateStaticParams",
+      "title": null,
+      "description": "Generate both supported language roots.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/app/[locale]/layout.tsx",
+      "sourceLocation": {
+        "filePath": "src/app/[locale]/layout.tsx",
+        "line": 12,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/app/[locale]/[[...slug]]/page.tsx",
+        "src/app/[locale]/layout.tsx"
+      ],
+      "relatedSymbols": [],
+      "signatures": [
+        {
+          "label": "() => { locale: string; }[]",
+          "parameters": [],
+          "returnType": "{ locale: string; }[]",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "metadata",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "value",
+      "modulePath": "src/app/[locale]/layout.tsx",
+      "sourceLocation": {
+        "filePath": "src/app/[locale]/layout.tsx",
+        "line": 7,
+        "column": 14
+      },
+      "exportPaths": [
+        "src/app/[locale]/layout.tsx"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    }
+  ],
+  "components": [
+    {
+      "name": "default",
+      "description": "Render the localized document and theme provider.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "modulePath": "src/app/[locale]/layout.tsx",
+      "sourceLocation": {
+        "filePath": "src/app/[locale]/layout.tsx",
+        "line": 16,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/app/[locale]/[[...slug]]/page.tsx",
+        "src/app/[locale]/layout.tsx"
+      ],
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "params",
+          "type": "Promise<{ locale: string }>",
+          "required": true,
+          "description": null
+        }
+      ]
+    }
+  ],
+  "sourceFunctions": [
+    {
+      "name": "generateStaticParams",
+      "description": "Pre-render all localized pages.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/app/[locale]/[[...slug]]/page.tsx",
+        "line": 25,
+        "column": 1
+      }
+    },
+    {
+      "name": "Page",
+      "description": "Render independent routes using one shared service catalogue.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/app/[locale]/[[...slug]]/page.tsx",
+        "line": 32,
+        "column": 1
+      }
+    },
+    {
+      "name": "generateStaticParams",
+      "description": "Generate both supported language roots.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/app/[locale]/layout.tsx",
+        "line": 12,
+        "column": 1
+      }
+    },
+    {
+      "name": "Layout",
+      "description": "Render the localized document and theme provider.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/app/[locale]/layout.tsx",
+        "line": 16,
+        "column": 1
+      }
+    },
+    {
+      "name": "BraceTreatment",
+      "description": "Explain the 3TO treatment using the original manufacturer illustrations and localized patient information.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/practice/components/BraceTreatment.tsx",
+        "line": 17,
+        "column": 1
+      }
+    },
+    {
+      "name": "BracePhase",
+      "description": "Renders one localized phase of the 3TO treatment process.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/practice/components/BraceTreatment.tsx",
+        "line": 60,
+        "column": 1
+      }
+    },
+    {
+      "name": "Controls",
+      "description": "Select design and color mode independently.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/practice/components/Controls.tsx",
+        "line": 5,
+        "column": 1
+      }
+    },
+    {
+      "name": "changeDesign",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/practice/components/Controls.tsx",
+        "line": 36,
+        "column": 3
+      }
+    },
+    {
+      "name": "readStoredDesign",
+      "description": "Reads the persisted practice design after hydration.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/practice/components/Controls.tsx",
+        "line": 44,
+        "column": 1
+      }
+    },
+    {
+      "name": "subscribeToMount",
+      "description": "Registers no external mount subscription because hydration is the only transition.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/practice/components/Controls.tsx",
+        "line": 51,
+        "column": 1
+      }
+    },
+    {
+      "name": "getClientMountState",
+      "description": "Reports that the browser has hydrated the component.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/practice/components/Controls.tsx",
+        "line": 56,
+        "column": 1
+      }
+    },
+    {
+      "name": "getServerMountState",
+      "description": "Keeps server rendering deterministic until client hydration.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/practice/components/Controls.tsx",
+        "line": 61,
+        "column": 1
+      }
+    },
+    {
+      "name": "PageHero",
+      "description": "Render canonical, accessible Carousel hero content while delegating theme mode to next-themes.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/practice/components/PageHero.tsx",
+        "line": 21,
+        "column": 1
+      }
+    },
+    {
+      "name": "PageHeroCarousel",
+      "description": "Configures the ZORA Carousel from localized page hero slides.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/practice/components/PageHero.tsx",
+        "line": 43,
+        "column": 1
+      }
+    },
+    {
+      "name": "createCarouselSlides",
+      "description": "Maps page content into the ZORA Carousel's public slide contract.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/practice/components/PageHero.tsx",
+        "line": 78,
+        "column": 1
+      }
+    },
+    {
+      "name": "renderHeroImage",
+      "description": "Renders an optional responsive image for each Carousel slide.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/practice/components/PageHero.tsx",
+        "line": 100,
+        "column": 1
+      }
+    },
+    {
+      "name": "PracticeImage",
+      "description": "Render a locally hosted practice photograph with its intrinsic dimensions.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/practice/components/PracticeImage.tsx",
+        "line": 34,
+        "column": 1
+      }
+    },
+    {
+      "name": "PracticeNavigation",
+      "description": "Render an accessible hierarchical practice navigation for every viewport.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/practice/components/PracticeNavigation.tsx",
+        "line": 16,
+        "column": 1
+      }
+    },
+    {
+      "name": "closeOnOutsidePointer",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/practice/components/PracticeNavigation.tsx",
+        "line": 32,
+        "column": 11
+      }
+    },
+    {
+      "name": "closeOnEscape",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/practice/components/PracticeNavigation.tsx",
+        "line": 37,
+        "column": 11
+      }
+    },
+    {
+      "name": "PriceTable",
+      "description": "Render a service price table with independent currency and numeric columns.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/practice/components/PriceTable.tsx",
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
+      "name": "Reveal",
+      "description": "Animate page entry while honoring reduced motion.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/practice/components/Reveal.tsx",
+        "line": 5,
+        "column": 1
+      }
+    },
+    {
+      "name": "Theme",
+      "description": "Apply the system-aware theme.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/practice/components/Theme.tsx",
+        "line": 5,
+        "column": 1
+      }
+    },
+    {
+      "name": "TreatmentDetails",
+      "description": "Present patient-facing descriptions with the original practice photographs.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/practice/components/TreatmentDetails.tsx",
+        "line": 7,
+        "column": 1
+      }
+    },
+    {
+      "name": "getRouteHref",
+      "description": "Build a locale-specific internal page URL.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/practice/constants/catalogue.ts",
+        "line": 34,
+        "column": 1
+      }
+    },
+    {
+      "name": "getTranslationAsync",
+      "description": "Create a request-local translation instance.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/practice/getTranslationAsync.ts",
+        "line": 5,
+        "column": 1
+      }
+    }
+  ],
+  "sequenceScenarios": [
+    {
+      "kind": "export",
+      "name": "default",
+      "sourcePath": "src/app/[locale]/layout.tsx",
+      "symbolName": "default",
+      "description": "Render the localized document and theme provider.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "generateStaticParams",
+      "sourcePath": "src/app/[locale]/layout.tsx",
+      "symbolName": "generateStaticParams",
+      "description": "Generate both supported language roots.",
+      "isReadme": false
+    }
+  ],
+  "graphs": {
+    "imports": [
+      {
+        "fromPath": ".next/types/validator.ts",
+        "toPath": ".next/types/routes.d.ts",
+        "sourcePath": ".next/types/validator.ts"
+      },
+      {
+        "fromPath": "src/app/[locale]/layout.tsx",
+        "toPath": "src/features/practice/components/Theme.tsx",
+        "sourcePath": "src/app/[locale]/layout.tsx"
+      },
+      {
+        "fromPath": "src/features/practice/getTranslationAsync.ts",
+        "toPath": "src/features/practice/constants/translations.ts",
+        "sourcePath": "src/features/practice/getTranslationAsync.ts"
+      },
+      {
+        "fromPath": "src/app/[locale]/[[...slug]]/page.tsx",
+        "toPath": "src/features/practice/components/Controls.tsx",
+        "sourcePath": "src/app/[locale]/[[...slug]]/page.tsx"
+      },
+      {
+        "fromPath": "src/app/[locale]/[[...slug]]/page.tsx",
+        "toPath": "src/features/practice/components/PageHero.tsx",
+        "sourcePath": "src/app/[locale]/[[...slug]]/page.tsx"
+      },
+      {
+        "fromPath": "src/app/[locale]/[[...slug]]/page.tsx",
+        "toPath": "src/features/practice/components/PracticeNavigation.tsx",
+        "sourcePath": "src/app/[locale]/[[...slug]]/page.tsx"
+      },
+      {
+        "fromPath": "src/app/[locale]/[[...slug]]/page.tsx",
+        "toPath": "src/features/practice/components/PracticeImage.tsx",
+        "sourcePath": "src/app/[locale]/[[...slug]]/page.tsx"
+      },
+      {
+        "fromPath": "src/app/[locale]/[[...slug]]/page.tsx",
+        "toPath": "src/features/practice/components/PriceTable.tsx",
+        "sourcePath": "src/app/[locale]/[[...slug]]/page.tsx"
+      },
+      {
+        "fromPath": "src/app/[locale]/[[...slug]]/page.tsx",
+        "toPath": "src/features/practice/components/Reveal.tsx",
+        "sourcePath": "src/app/[locale]/[[...slug]]/page.tsx"
+      },
+      {
+        "fromPath": "src/app/[locale]/[[...slug]]/page.tsx",
+        "toPath": "src/features/practice/components/TreatmentDetails.tsx",
+        "sourcePath": "src/app/[locale]/[[...slug]]/page.tsx"
+      },
+      {
+        "fromPath": "src/app/[locale]/[[...slug]]/page.tsx",
+        "toPath": "src/features/practice/constants/catalogue.ts",
+        "sourcePath": "src/app/[locale]/[[...slug]]/page.tsx"
+      },
+      {
+        "fromPath": "src/app/[locale]/[[...slug]]/page.tsx",
+        "toPath": "src/features/practice/constants/pageHero.ts",
+        "sourcePath": "src/app/[locale]/[[...slug]]/page.tsx"
+      },
+      {
+        "fromPath": "src/app/[locale]/[[...slug]]/page.tsx",
+        "toPath": "src/features/practice/getTranslationAsync.ts",
+        "sourcePath": "src/app/[locale]/[[...slug]]/page.tsx"
+      },
+      {
+        "fromPath": "src/features/practice/components/BraceTreatment.tsx",
+        "toPath": "src/features/practice/components/PracticeImage.tsx",
+        "sourcePath": "src/features/practice/components/BraceTreatment.tsx"
+      },
+      {
+        "fromPath": "src/features/practice/components/PracticeNavigation.tsx",
+        "toPath": "src/features/practice/constants/catalogue.ts",
+        "sourcePath": "src/features/practice/components/PracticeNavigation.tsx"
+      },
+      {
+        "fromPath": "src/features/practice/components/PriceTable.tsx",
+        "toPath": "src/features/practice/constants/catalogue.ts",
+        "sourcePath": "src/features/practice/components/PriceTable.tsx"
+      },
+      {
+        "fromPath": "src/features/practice/components/TreatmentDetails.tsx",
+        "toPath": "src/features/practice/components/BraceTreatment.tsx",
+        "sourcePath": "src/features/practice/components/TreatmentDetails.tsx"
+      },
+      {
+        "fromPath": "src/features/practice/components/TreatmentDetails.tsx",
+        "toPath": "src/features/practice/components/PracticeImage.tsx",
+        "sourcePath": "src/features/practice/components/TreatmentDetails.tsx"
+      },
+      {
+        "fromPath": "src/features/practice/constants/pageHero.ts",
+        "toPath": "src/features/practice/constants/catalogue.ts",
+        "sourcePath": "src/features/practice/constants/pageHero.ts"
+      },
+      {
+        "fromPath": "src/features/practice/constants/pageHero.ts",
+        "toPath": "src/features/practice/constants/translations.ts",
+        "sourcePath": "src/features/practice/constants/pageHero.ts"
+      }
+    ],
+    "calls": [
+      {
+        "fromSymbol": "Layout",
+        "toSymbol": "notFound",
+        "callExpression": "notFound",
+        "sourcePath": "src/app/[locale]/layout.tsx"
+      },
+      {
+        "fromSymbol": "getTranslationAsync",
+        "toSymbol": "createInstance",
+        "callExpression": "createInstance",
+        "sourcePath": "src/features/practice/getTranslationAsync.ts"
+      },
+      {
+        "fromSymbol": "Page",
+        "toSymbol": "notFound",
+        "callExpression": "notFound",
+        "sourcePath": "src/app/[locale]/[[...slug]]/page.tsx"
+      },
+      {
+        "fromSymbol": "Page",
+        "toSymbol": "getTranslationAsync",
+        "callExpression": "getTranslationAsync",
+        "sourcePath": "src/app/[locale]/[[...slug]]/page.tsx"
+      },
+      {
+        "fromSymbol": "Page",
+        "toSymbol": "t",
+        "callExpression": "t",
+        "sourcePath": "src/app/[locale]/[[...slug]]/page.tsx"
+      },
+      {
+        "fromSymbol": "src/app/[locale]/[[...slug]]/page.tsx",
+        "toSymbol": "t",
+        "callExpression": "t",
+        "sourcePath": "src/app/[locale]/[[...slug]]/page.tsx"
+      },
+      {
+        "fromSymbol": "Page",
+        "toSymbol": "getRouteHref",
+        "callExpression": "getRouteHref",
+        "sourcePath": "src/app/[locale]/[[...slug]]/page.tsx"
+      },
+      {
+        "fromSymbol": "src/app/[locale]/[[...slug]]/page.tsx",
+        "toSymbol": "getRouteHref",
+        "callExpression": "getRouteHref",
+        "sourcePath": "src/app/[locale]/[[...slug]]/page.tsx"
+      },
+      {
+        "fromSymbol": "BraceTreatment",
+        "toSymbol": "t",
+        "callExpression": "t",
+        "sourcePath": "src/features/practice/components/BraceTreatment.tsx"
+      },
+      {
+        "fromSymbol": "BracePhase",
+        "toSymbol": "t",
+        "callExpression": "t",
+        "sourcePath": "src/features/practice/components/BraceTreatment.tsx"
+      },
+      {
+        "fromSymbol": "src/features/practice/components/BraceTreatment.tsx",
+        "toSymbol": "t",
+        "callExpression": "t",
+        "sourcePath": "src/features/practice/components/BraceTreatment.tsx"
+      },
+      {
+        "fromSymbol": "Controls",
+        "toSymbol": "useState",
+        "callExpression": "useState",
+        "sourcePath": "src/features/practice/components/Controls.tsx"
+      },
+      {
+        "fromSymbol": "Controls",
+        "toSymbol": "useSyncExternalStore",
+        "callExpression": "useSyncExternalStore",
+        "sourcePath": "src/features/practice/components/Controls.tsx"
+      },
+      {
+        "fromSymbol": "Controls",
+        "toSymbol": "useTheme",
+        "callExpression": "useTheme",
+        "sourcePath": "src/features/practice/components/Controls.tsx"
+      },
+      {
+        "fromSymbol": "Controls",
+        "toSymbol": "useEffect",
+        "callExpression": "useEffect",
+        "sourcePath": "src/features/practice/components/Controls.tsx"
+      },
+      {
+        "fromSymbol": "src/features/practice/components/Controls.tsx",
+        "toSymbol": "setTheme",
+        "callExpression": "setTheme",
+        "sourcePath": "src/features/practice/components/Controls.tsx"
+      },
+      {
+        "fromSymbol": "changeDesign",
+        "toSymbol": "setDesign",
+        "callExpression": "setDesign",
+        "sourcePath": "src/features/practice/components/Controls.tsx"
+      },
+      {
+        "fromSymbol": "PageHero",
+        "toSymbol": "useTheme",
+        "callExpression": "useTheme",
+        "sourcePath": "src/features/practice/components/PageHero.tsx"
+      },
+      {
+        "fromSymbol": "PageHero",
+        "toSymbol": "useState",
+        "callExpression": "useState",
+        "sourcePath": "src/features/practice/components/PageHero.tsx"
+      },
+      {
+        "fromSymbol": "PageHeroCarousel",
+        "toSymbol": "createCarouselSlides",
+        "callExpression": "createCarouselSlides",
+        "sourcePath": "src/features/practice/components/PageHero.tsx"
+      },
+      {
+        "fromSymbol": "PageHeroCarousel",
+        "toSymbol": "renderHeroImage",
+        "callExpression": "renderHeroImage",
+        "sourcePath": "src/features/practice/components/PageHero.tsx"
+      },
+      {
+        "fromSymbol": "PracticeNavigation",
+        "toSymbol": "useState",
+        "callExpression": "useState",
+        "sourcePath": "src/features/practice/components/PracticeNavigation.tsx"
+      },
+      {
+        "fromSymbol": "PracticeNavigation",
+        "toSymbol": "useRef",
+        "callExpression": "useRef",
+        "sourcePath": "src/features/practice/components/PracticeNavigation.tsx"
+      },
+      {
+        "fromSymbol": "PracticeNavigation",
+        "toSymbol": "useEffect",
+        "callExpression": "useEffect",
+        "sourcePath": "src/features/practice/components/PracticeNavigation.tsx"
+      },
+      {
+        "fromSymbol": "closeOnOutsidePointer",
+        "toSymbol": "setIsTreatmentsOpen",
+        "callExpression": "setIsTreatmentsOpen",
+        "sourcePath": "src/features/practice/components/PracticeNavigation.tsx"
+      },
+      {
+        "fromSymbol": "closeOnEscape",
+        "toSymbol": "setIsMenuOpen",
+        "callExpression": "setIsMenuOpen",
+        "sourcePath": "src/features/practice/components/PracticeNavigation.tsx"
+      },
+      {
+        "fromSymbol": "closeOnEscape",
+        "toSymbol": "setIsTreatmentsOpen",
+        "callExpression": "setIsTreatmentsOpen",
+        "sourcePath": "src/features/practice/components/PracticeNavigation.tsx"
+      },
+      {
+        "fromSymbol": "src/features/practice/components/PracticeNavigation.tsx",
+        "toSymbol": "setIsMenuOpen",
+        "callExpression": "setIsMenuOpen",
+        "sourcePath": "src/features/practice/components/PracticeNavigation.tsx"
+      },
+      {
+        "fromSymbol": "src/features/practice/components/PracticeNavigation.tsx",
+        "toSymbol": "setIsTreatmentsOpen",
+        "callExpression": "setIsTreatmentsOpen",
+        "sourcePath": "src/features/practice/components/PracticeNavigation.tsx"
+      },
+      {
+        "fromSymbol": "src/features/practice/components/PracticeNavigation.tsx",
+        "toSymbol": "getRouteHref",
+        "callExpression": "getRouteHref",
+        "sourcePath": "src/features/practice/components/PracticeNavigation.tsx"
+      },
+      {
+        "fromSymbol": "PriceTable",
+        "toSymbol": "t",
+        "callExpression": "t",
+        "sourcePath": "src/features/practice/components/PriceTable.tsx"
+      },
+      {
+        "fromSymbol": "src/features/practice/components/PriceTable.tsx",
+        "toSymbol": "t",
+        "callExpression": "t",
+        "sourcePath": "src/features/practice/components/PriceTable.tsx"
+      },
+      {
+        "fromSymbol": "Reveal",
+        "toSymbol": "useReducedMotion",
+        "callExpression": "useReducedMotion",
+        "sourcePath": "src/features/practice/components/Reveal.tsx"
+      },
+      {
+        "fromSymbol": "src/features/practice/components/TreatmentDetails.tsx",
+        "toSymbol": "t",
+        "callExpression": "t",
+        "sourcePath": "src/features/practice/components/TreatmentDetails.tsx"
+      }
+    ],
+    "typeReferences": [
+      {
+        "fromSymbol": "default",
+        "toType": "Params",
+        "sourcePath": "src/app/[locale]/layout.tsx"
+      },
+      {
+        "fromSymbol": "default",
+        "toType": "ReactNode",
+        "sourcePath": "src/app/[locale]/layout.tsx"
+      }
+    ],
+    "componentComposition": [
+      {
+        "fromComponent": "default",
+        "toComponent": "Link",
+        "jsxElement": "<Link className=\"brand\" href={getRouteHref(locale, 'home')}>",
+        "sourcePath": "src/app/[locale]/[[...slug]]/page.tsx"
+      },
+      {
+        "fromComponent": "default",
+        "toComponent": "Link",
+        "jsxElement": "<Link aria-current={locale === 'de' ? 'page' : undefined} href={getRouteHref('de', key)}>",
+        "sourcePath": "src/app/[locale]/[[...slug]]/page.tsx"
+      },
+      {
+        "fromComponent": "default",
+        "toComponent": "Link",
+        "jsxElement": "<Link aria-current={locale === 'en' ? 'page' : undefined} href={getRouteHref('en', key)}>",
+        "sourcePath": "src/app/[locale]/[[...slug]]/page.tsx"
+      },
+      {
+        "fromComponent": "default",
+        "toComponent": "PracticeNavigation",
+        "jsxElement": "<PracticeNavigation\n          currentRoute={key}\n          labels={{\n            treatments: t('treatments'),\n            feet: t('feet'),\n            hands: t('hands'),\n            massage: t('massage'),\n            prices: t('prices'),\n            gifts: t('gifts'),\n            about: t('about'),\n            contact: t('contact'),\n          }}\n          locale={locale}\n        />",
+        "sourcePath": "src/app/[locale]/[[...slug]]/page.tsx"
+      },
+      {
+        "fromComponent": "default",
+        "toComponent": "PageHero",
+        "jsxElement": "<PageHero slides={heroSlides}>",
+        "sourcePath": "src/app/[locale]/[[...slug]]/page.tsx"
+      },
+      {
+        "fromComponent": "default",
+        "toComponent": "Link",
+        "jsxElement": "<Link className=\"button secondary\" href={getRouteHref(locale, 'feet')}>",
+        "sourcePath": "src/app/[locale]/[[...slug]]/page.tsx"
+      },
+      {
+        "fromComponent": "default",
+        "toComponent": "Controls",
+        "jsxElement": "<Controls locale={locale} />",
+        "sourcePath": "src/app/[locale]/[[...slug]]/page.tsx"
+      },
+      {
+        "fromComponent": "default",
+        "toComponent": "Reveal",
+        "jsxElement": "<Reveal>",
+        "sourcePath": "src/app/[locale]/[[...slug]]/page.tsx"
+      },
+      {
+        "fromComponent": "default",
+        "toComponent": "Link",
+        "jsxElement": "<Link className=\"card\" href={getRouteHref(locale, k)} key={k}>",
+        "sourcePath": "src/app/[locale]/[[...slug]]/page.tsx"
+      },
+      {
+        "fromComponent": "default",
+        "toComponent": "PracticeImage",
+        "jsxElement": "<PracticeImage\n                        name={k === 'feet' ? 'foot-bath' : k === 'hands' ? 'manicure' : 'massage'}\n                        alt=\"\"\n                        className=\"practice-photo card-photo\"\n                      />",
+        "sourcePath": "src/app/[locale]/[[...slug]]/page.tsx"
+      },
+      {
+        "fromComponent": "default",
+        "toComponent": "PracticeImage",
+        "jsxElement": "<PracticeImage\n                  name=\"portrait\"\n                  alt={practice.name}\n                  className=\"practice-photo portrait-photo\"\n                />",
+        "sourcePath": "src/app/[locale]/[[...slug]]/page.tsx"
+      },
+      {
+        "fromComponent": "default",
+        "toComponent": "Link",
+        "jsxElement": "<Link className=\"text-link\" href={getRouteHref(locale, 'about')}>",
+        "sourcePath": "src/app/[locale]/[[...slug]]/page.tsx"
+      },
+      {
+        "fromComponent": "default",
+        "toComponent": "Link",
+        "jsxElement": "<Link className=\"text-link\" href={getRouteHref(locale, 'gifts')}>",
+        "sourcePath": "src/app/[locale]/[[...slug]]/page.tsx"
+      },
+      {
+        "fromComponent": "default",
+        "toComponent": "PracticeImage",
+        "jsxElement": "<PracticeImage\n                  name=\"contact\"\n                  alt={locale === 'de' ? 'Fussbad mit Blüten' : 'Foot bath with flowers'}\n                  className=\"practice-photo detail-photo\"\n                />",
+        "sourcePath": "src/app/[locale]/[[...slug]]/page.tsx"
+      },
+      {
+        "fromComponent": "default",
+        "toComponent": "PracticeImage",
+        "jsxElement": "<PracticeImage\n                    name={\n                      key === 'feet' ? 'pedicure' : key === 'hands' ? 'manicure-detail' : 'massage'\n                    }\n                    alt={t(key)}\n                    className=\"practice-photo detail-photo\"\n                  />",
+        "sourcePath": "src/app/[locale]/[[...slug]]/page.tsx"
+      },
+      {
+        "fromComponent": "default",
+        "toComponent": "PriceTable",
+        "jsxElement": "<PriceTable category={key} t={t} />",
+        "sourcePath": "src/app/[locale]/[[...slug]]/page.tsx"
+      },
+      {
+        "fromComponent": "default",
+        "toComponent": "PriceTable",
+        "jsxElement": "<PriceTable category={k} t={t} />",
+        "sourcePath": "src/app/[locale]/[[...slug]]/page.tsx"
+      },
+      {
+        "fromComponent": "default",
+        "toComponent": "PracticeImage",
+        "jsxElement": "<PracticeImage\n                    name=\"portrait\"\n                    alt={practice.name}\n                    className=\"practice-photo portrait-photo\"\n                  />",
+        "sourcePath": "src/app/[locale]/[[...slug]]/page.tsx"
+      },
+      {
+        "fromComponent": "default",
+        "toComponent": "TreatmentDetails",
+        "jsxElement": "<TreatmentDetails category={key} t={t} />",
+        "sourcePath": "src/app/[locale]/[[...slug]]/page.tsx"
+      },
+      {
+        "fromComponent": "default",
+        "toComponent": "PracticeImage",
+        "jsxElement": "<PracticeImage\n                    name=\"certificate-diabetic-foot\"\n                    alt={t('diabeticQualification')}\n                    className=\"practice-photo certificate-photo\"\n                  />",
+        "sourcePath": "src/app/[locale]/[[...slug]]/page.tsx"
+      },
+      {
+        "fromComponent": "default",
+        "toComponent": "PracticeImage",
+        "jsxElement": "<PracticeImage\n                    name=\"certificate-3to\"\n                    alt={t('braceQualification')}\n                    className=\"practice-photo certificate-photo\"\n                  />",
+        "sourcePath": "src/app/[locale]/[[...slug]]/page.tsx"
+      },
+      {
+        "fromComponent": "default",
+        "toComponent": "PracticeImage",
+        "jsxElement": "<PracticeImage\n                    name=\"dogs\"\n                    alt={locale === 'de' ? 'Zwei Hunde im Garten' : 'Two dogs in the garden'}\n                  />",
+        "sourcePath": "src/app/[locale]/[[...slug]]/page.tsx"
+      },
+      {
+        "fromComponent": "default",
+        "toComponent": "PracticeImage",
+        "jsxElement": "<PracticeImage\n                    name=\"contact\"\n                    alt={locale === 'de' ? 'Fussbad mit Blüten' : 'Foot bath with flowers'}\n                  />",
+        "sourcePath": "src/app/[locale]/[[...slug]]/page.tsx"
+      },
+      {
+        "fromComponent": "default",
+        "toComponent": "Link",
+        "jsxElement": "<Link key={k} href={getRouteHref(locale, k)}>",
+        "sourcePath": "src/app/[locale]/[[...slug]]/page.tsx"
+      }
+    ]
+  }
+}
