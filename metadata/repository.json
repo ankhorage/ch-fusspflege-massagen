@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "kind": "website",
+  "title": "Barbara Seitz Foot Care and Massage",
+  "summary": "Provides a bilingual practice website for foot care, manicure, and massage services in Wiesendangen.",
+  "purpose": "Help prospective clients discover the practice, its treatments, prices, and direct appointment contact details.",
+  "domain": "practice website",
+  "responsibilities": [
+    "Present localized practice information in German and English.",
+    "Provide accessible navigation between treatments, prices, and contact information.",
+    "Display the practice's approved visual and service content."
+  ],
+  "boundaries": [
+    "Does not process online bookings or payment information.",
+    "Does not provide medical diagnosis or treatment advice."
+  ],
+  "audience": ["People looking for foot care, manicure, or massage services in Wiesendangen."],
+  "architecture": {
+    "role": "Standalone bilingual Next.js practice website.",
+    "invariants": [
+      "Route, locale, and design selection remain independently selectable.",
+      "Shared hero media is configured centrally and rendered through ZORA."
+    ]
+  }
+}

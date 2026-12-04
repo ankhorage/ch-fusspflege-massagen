@@ -33,7 +33,7 @@ export const navigation = [
 /*** Build a locale-specific internal page URL. */
 export function getRouteHref(locale: Locale, key: RouteKey) {
   const route = routes.find((candidate) => candidate.key === key);
-  const slug = route?.slugs[locale];
+  const slug = locale === 'de' ? route?.slugs.de : route?.slugs.en;
   return `/${locale}${slug ? `/${slug}` : ''}`;
 }
 export const services = [
