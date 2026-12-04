@@ -1,0 +1,2 @@
+# Preview migration notes
+Original HTTP site is inaccessible from this environment. Artwork is intentionally abstract pending original licensed assets. Verify prices (manicure from CHF 25 vs CHF 40), current services, portrait and certificate permissions, legal/privacy text, home visit radius and prices before launch. Run canonical Devtools sync, Doctor, Paradox, install/build/check-types/lint/knip/format locally. No release requested.
