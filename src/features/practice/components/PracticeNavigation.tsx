@@ -116,6 +116,7 @@ function NavigationList({
             isOpen={isTreatmentsOpen}
             key={item.key}
             label={labels.get(item.labelKey) ?? ''}
+            labels={labels}
             locale={locale}
             onClose={() => {
               onCloseMenu();
@@ -145,6 +146,7 @@ interface TreatmentNavigationItemProps {
   currentRoute: RouteKey;
   isOpen: boolean;
   label: string;
+  labels: ReadonlyMap<NavigationLabel, string>;
   locale: Locale;
   onClose: () => void;
   onToggle: () => void;
@@ -157,6 +159,7 @@ function TreatmentNavigationItem({
   currentRoute,
   isOpen,
   label,
+  labels,
   locale,
   onClose,
   onToggle,
@@ -184,7 +187,7 @@ function TreatmentNavigationItem({
           <li key={route}>
             <NavigationLink
               currentRoute={currentRoute}
-              label={route}
+              label={labels.get(route) ?? ''}
               locale={locale}
               onClick={onClose}
               route={route}
