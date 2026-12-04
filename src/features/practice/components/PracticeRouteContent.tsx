@@ -169,28 +169,50 @@ export function GiftContent({ booking, t }: { booking: ReactNode; t: Translation
 /*** Render the home-page practice assurances. */
 function HomeTrust({ t }: { t: Translation }) {
   return (
-    <div className="trust">
-      <span>✳ {t('since')}</span>
-      <span>♡ {t('personal')}</span>
-      <span>⌂ {t('visits')}</span>
-    </div>
+    <section className="trust">
+      <div className="trust-item">
+        <span aria-hidden="true" className="trust-icon">
+          ✳
+        </span>
+        <span>{t('since')}</span>
+      </div>
+      <div className="trust-item">
+        <span aria-hidden="true" className="trust-icon">
+          ♡
+        </span>
+        <span>{t('personal')}</span>
+      </div>
+      <div className="trust-item">
+        <span aria-hidden="true" className="trust-icon">
+          ⌂
+        </span>
+        <span>{t('visits')}</span>
+      </div>
+    </section>
   );
 }
 
-/*** Render the three localized service cards. */
+/*** Render the three localized editorial service teasers. */
 function HomeServices({ locale, t }: { locale: Locale; t: Translation }) {
   return (
-    <section className="section">
-      <h2>{t('services')}</h2>
-      <div className="cards">
+    <section className="section home-services">
+      <div className="section-heading">
+        <h2>{t('services')}</h2>
+      </div>
+      <div className="service-teasers">
         {(['feet', 'hands', 'massage'] as const).map((key) => (
-          <Link className="card" href={getRouteHref(locale, key)} key={key}>
+          <Link
+            className={`service-teaser service-teaser-${key}`}
+            href={getRouteHref(locale, key)}
+            key={key}
+          >
             <PracticeImage
               name={key === 'feet' ? 'foot-bath' : key === 'hands' ? 'manicure' : 'massage'}
               alt=""
-              className="practice-photo card-photo"
+              className="practice-photo service-teaser-image"
             />
-            <div className="p-6">
+            <div className="service-teaser-copy">
+              <p className="eyebrow">{t(key)}</p>
               <h3>{t(key)}</h3>
               <p>{t(key + 'Text')}</p>
               <strong>{t('more')} ↗</strong>
@@ -205,33 +227,41 @@ function HomeServices({ locale, t }: { locale: Locale; t: Translation }) {
 /*** Render the practitioner introduction on the home page. */
 function HomeIntroduction({ locale, t }: { locale: Locale; t: Translation }) {
   return (
-    <section className="editorial">
-      <PracticeImage
-        name="portrait"
-        alt={practice.name}
-        className="practice-photo portrait-photo"
-      />
-      <div>
-        <p className="eyebrow">{t('since')}</p>
-        <h2>{t('about')}</h2>
-        <p>{t('aboutText')}</p>
-        <Link className="text-link" href={getRouteHref(locale, 'about')}>
-          {t('more')} ↗
-        </Link>
+    <section className="home-introduction">
+      <div className="home-introduction-inner">
+        <PracticeImage
+          name="portrait"
+          alt={practice.name}
+          className="practice-photo portrait-photo home-portrait"
+        />
+        <div className="home-introduction-copy">
+          <p className="eyebrow">{t('since')}</p>
+          <h2>{t('about')}</h2>
+          <p>{t('aboutText')}</p>
+          <Link className="text-link" href={getRouteHref(locale, 'about')}>
+            {t('more')} ↗
+          </Link>
+        </div>
       </div>
     </section>
   );
 }
 
-/*** Render the home-visit and voucher panels. */
+/*** Render the supporting home-visit offering and dedicated voucher section. */
 function HomePanels({ locale, t }: { locale: Locale; t: Translation }) {
   return (
-    <div className="duo home-panels">
-      <section className="panel home-panel home-visits">
-        <h2>{t('visits')}</h2>
+    <>
+      <section className="home-visits">
+        <div>
+          <p className="eyebrow">{t('feet')}</p>
+          <h2>{t('visits')}</h2>
+        </div>
         <p>{t('visitsText')}</p>
+        <Link className="text-link" href={getRouteHref(locale, 'feet')}>
+          {t('explore')} ↗
+        </Link>
       </section>
-      <section className="panel home-panel home-gifts">
+      <section className="home-gifts">
         <PracticeImage
           name="gift-envelope"
           alt={t('giftsHeroImage')}
@@ -245,21 +275,23 @@ function HomePanels({ locale, t }: { locale: Locale; t: Translation }) {
           </Link>
         </div>
       </section>
-    </div>
+    </>
   );
 }
 
 /*** Render the home-page practice contact block. */
 function HomeContact({ t }: { t: Translation }) {
   return (
-    <div className="editorial home-contact">
-      <PracticeImage
-        name="contact"
-        alt="Fussbad mit Blüten"
-        className="practice-photo detail-photo"
-      />
-      <ContactDetails t={t} />
-    </div>
+    <section className="home-contact">
+      <div className="home-contact-inner">
+        <PracticeImage
+          name="contact"
+          alt="Fussbad mit Blüten"
+          className="practice-photo detail-photo home-contact-image"
+        />
+        <ContactDetails t={t} />
+      </div>
+    </section>
   );
 }
 
