@@ -226,12 +226,12 @@ function HomeIntroduction({ locale, t }: { locale: Locale; t: Translation }) {
 /*** Render the home-visit and voucher panels. */
 function HomePanels({ locale, t }: { locale: Locale; t: Translation }) {
   return (
-    <div className="duo">
-      <section className="panel">
+    <div className="duo home-panels">
+      <section className="panel home-panel home-visits">
         <h2>{t('visits')}</h2>
         <p>{t('visitsText')}</p>
       </section>
-      <section className="panel">
+      <section className="panel home-panel home-gifts">
         <h2>{t('gifts')}</h2>
         <p>{t('giftsText')}</p>
         <Link className="text-link" href={getRouteHref(locale, 'gifts')}>
