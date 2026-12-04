@@ -16,6 +16,18 @@ const assets = {
   'contact': [387, 257],
   'dogs': [387, 353],
   '3to-principle': [288, 151],
+  '3to-example-before': [144, 141],
+  '3to-example-after': [155, 141],
+  '3to-step-01': [151, 156],
+  '3to-step-02': [151, 156],
+  '3to-step-03': [151, 157],
+  '3to-step-04': [151, 157],
+  '3to-step-05': [155, 139],
+  '3to-step-06': [155, 139],
+  '3to-step-07': [155, 168],
+  '3to-step-08': [155, 168],
+  '3to-step-09': [155, 128],
+  '3to-step-10': [155, 128],
 } as const;
 
 /*** Render a locally hosted practice photograph with its intrinsic dimensions. */
