@@ -89,14 +89,16 @@ function createCarouselSlides(
     alt: slide.image?.alt,
     content: (
       <div className="page-hero-content">
-        <div className="page-hero-copy">
-          {index === activeIndex ? (
-            <h1>{slide.title}</h1>
-          ) : (
-            <p className="page-hero-title">{slide.title}</p>
-          )}
-          {slide.description && <p className="lead">{slide.description}</p>}
-          {index === 0 && children}
+        <div className="page-hero-container">
+          <div className="page-hero-copy">
+            {index === activeIndex ? (
+              <h1>{slide.title}</h1>
+            ) : (
+              <p className="page-hero-title">{slide.title}</p>
+            )}
+            {slide.description && <p className="lead">{slide.description}</p>}
+            {index === 0 && children}
+          </div>
         </div>
       </div>
     ),
