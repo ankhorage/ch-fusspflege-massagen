@@ -64,10 +64,13 @@ function PageHeroCarousel({
       enterDurationMs={1200}
       exitDurationMs={800}
       initialScale={1.06}
-      animateOnMount={hasMultipleSlides}
+      animateOnMount={false}
       showArrows={hasMultipleSlides}
       showIndicators={hasMultipleSlides}
       showProgress={hasMultipleSlides}
+      controlsStyle={{ zIndex: 2 }}
+      indicatorsStyle={{ zIndex: 2 }}
+      progressTrackStyle={{ zIndex: 2 }}
       renderImage={renderHeroImage(slides)}
       testID="page-hero-carousel"
     />
