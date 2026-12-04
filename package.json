@@ -15,7 +15,9 @@
     "format:check": "ankhorage-prettier --check .",
     "knip:check": "ankhorage-knip",
     "doctor": "ankhorage-doctor",
-    "docs": "paradox"
+    "docs": "paradox",
+    "lint:fix": "ankhorage-eslint . --fix --max-warnings=0",
+    "typecheck": "bun run check-types"
   },
   "dependencies": {
     "@ankhorage/zora": "28.8.0",
@@ -35,6 +37,7 @@
     "typescript": "~6.0.3",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.0",
-    "@types/react-dom": "^19.3.0"
+    "@types/react-dom": "^19.3.0",
+    "@types/bun": "^1.4.5"
   }
 }

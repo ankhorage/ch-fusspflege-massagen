@@ -1,0 +1,91 @@
+[
+  {
+    "name": "default",
+    "title": null,
+    "description": "Render the localized document and theme provider.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/app/[locale]/layout.tsx",
+    "sourceLocation": {
+      "filePath": "src/app/[locale]/layout.tsx",
+      "line": 16,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/app/[locale]/[[...slug]]/page.tsx",
+      "src/app/[locale]/layout.tsx"
+    ],
+    "relatedSymbols": [],
+    "signatures": [
+      {
+        "label": "({\n  children,\n  params,\n}: { children: ReactNode; params: Promise<{ locale: string; }>; }) => Promise<import(\"react\").JSX.Element>",
+        "parameters": [
+          {
+            "name": "{\n  children,\n  params,\n}",
+            "type": "{ children: ReactNode; params: Promise<{ locale: string; }>; }",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "Promise<import(\"react\").JSX.Element>",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "generateStaticParams",
+    "title": null,
+    "description": "Generate both supported language roots.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/app/[locale]/layout.tsx",
+    "sourceLocation": {
+      "filePath": "src/app/[locale]/layout.tsx",
+      "line": 12,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/app/[locale]/[[...slug]]/page.tsx",
+      "src/app/[locale]/layout.tsx"
+    ],
+    "relatedSymbols": [],
+    "signatures": [
+      {
+        "label": "() => { locale: string; }[]",
+        "parameters": [],
+        "returnType": "{ locale: string; }[]",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "metadata",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "value",
+    "modulePath": "src/app/[locale]/layout.tsx",
+    "sourceLocation": {
+      "filePath": "src/app/[locale]/layout.tsx",
+      "line": 7,
+      "column": 14
+    },
+    "exportPaths": [
+      "src/app/[locale]/layout.tsx"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  }
+]

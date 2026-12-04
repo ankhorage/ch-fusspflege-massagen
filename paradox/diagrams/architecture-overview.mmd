@@ -1,0 +1,56 @@
+graph TD
+  package_ch_fusspflege_massagen["Fusspflege & Massagen"]
+  entrypoint_src_app__locale_______slug___page_tsx["src/app/[locale]/[[...slug]]/page.tsx"]
+  package_ch_fusspflege_massagen --> entrypoint_src_app__locale_______slug___page_tsx
+  entrypoint_src_app__locale__layout_tsx["src/app/[locale]/layout.tsx"]
+  package_ch_fusspflege_massagen --> entrypoint_src_app__locale__layout_tsx
+  module__next_types_validator_ts[".next/types/validator.ts"]
+  package_ch_fusspflege_massagen -.-> module__next_types_validator_ts
+  module__next_types_validator_ts --> module__next_types_routes_d_ts
+  module_src_app__locale_______slug___page_tsx["src/app/[locale]/[[...slug]]/page.tsx"]
+  module_src_app__locale_______slug___page_tsx --> module_src_features_practice_components_Controls_tsx
+  module_src_app__locale_______slug___page_tsx --> module_src_features_practice_components_PageHero_tsx
+  module_src_app__locale_______slug___page_tsx --> module_src_features_practice_components_PracticeImage_tsx
+  module_src_app__locale_______slug___page_tsx --> module_src_features_practice_components_PracticeNavigation_tsx
+  module_src_app__locale_______slug___page_tsx --> module_src_features_practice_components_PriceTable_tsx
+  module_src_app__locale_______slug___page_tsx --> module_src_features_practice_components_Reveal_tsx
+  module_src_app__locale_______slug___page_tsx --> module_src_features_practice_components_TreatmentDetails_tsx
+  module_src_app__locale_______slug___page_tsx --> module_src_features_practice_constants_catalogue_ts
+  module_src_app__locale_______slug___page_tsx --> module_src_features_practice_constants_pageHero_ts
+  module_src_app__locale_______slug___page_tsx --> module_src_features_practice_getTranslationAsync_ts
+  module_src_app__locale__layout_tsx["src/app/[locale]/layout.tsx"]
+  module_src_app__locale__layout_tsx --> module_src_features_practice_components_Theme_tsx
+  module_src_features_practice_components_BraceTreatment_tsx["src/features/practice/components/BraceTreatment.tsx"]
+  package_ch_fusspflege_massagen -.-> module_src_features_practice_components_BraceTreatment_tsx
+  module_src_features_practice_components_BraceTreatment_tsx --> module_src_features_practice_components_PracticeImage_tsx
+  module_src_features_practice_components_Controls_tsx["src/features/practice/components/Controls.tsx"]
+  package_ch_fusspflege_massagen -.-> module_src_features_practice_components_Controls_tsx
+  module_src_features_practice_components_PageHero_tsx["src/features/practice/components/PageHero.tsx"]
+  package_ch_fusspflege_massagen -.-> module_src_features_practice_components_PageHero_tsx
+  module_src_features_practice_components_PracticeImage_tsx["src/features/practice/components/PracticeImage.tsx"]
+  package_ch_fusspflege_massagen -.-> module_src_features_practice_components_PracticeImage_tsx
+  module_src_features_practice_components_PracticeNavigation_tsx["src/features/practice/components/PracticeNavigation.tsx"]
+  package_ch_fusspflege_massagen -.-> module_src_features_practice_components_PracticeNavigation_tsx
+  module_src_features_practice_components_PracticeNavigation_tsx --> module_src_features_practice_constants_catalogue_ts
+  module_src_features_practice_components_PriceTable_tsx["src/features/practice/components/PriceTable.tsx"]
+  package_ch_fusspflege_massagen -.-> module_src_features_practice_components_PriceTable_tsx
+  module_src_features_practice_components_PriceTable_tsx --> module_src_features_practice_constants_catalogue_ts
+  module_src_features_practice_components_Reveal_tsx["src/features/practice/components/Reveal.tsx"]
+  package_ch_fusspflege_massagen -.-> module_src_features_practice_components_Reveal_tsx
+  module_src_features_practice_components_Theme_tsx["src/features/practice/components/Theme.tsx"]
+  package_ch_fusspflege_massagen -.-> module_src_features_practice_components_Theme_tsx
+  module_src_features_practice_components_TreatmentDetails_tsx["src/features/practice/components/TreatmentDetails.tsx"]
+  package_ch_fusspflege_massagen -.-> module_src_features_practice_components_TreatmentDetails_tsx
+  module_src_features_practice_components_TreatmentDetails_tsx --> module_src_features_practice_components_BraceTreatment_tsx
+  module_src_features_practice_components_TreatmentDetails_tsx --> module_src_features_practice_components_PracticeImage_tsx
+  module_src_features_practice_constants_catalogue_ts["src/features/practice/constants/catalogue.ts"]
+  package_ch_fusspflege_massagen -.-> module_src_features_practice_constants_catalogue_ts
+  module_src_features_practice_constants_pageHero_ts["src/features/practice/constants/pageHero.ts"]
+  package_ch_fusspflege_massagen -.-> module_src_features_practice_constants_pageHero_ts
+  module_src_features_practice_constants_pageHero_ts --> module_src_features_practice_constants_catalogue_ts
+  module_src_features_practice_constants_pageHero_ts --> module_src_features_practice_constants_translations_ts
+  module_src_features_practice_constants_translations_ts["src/features/practice/constants/translations.ts"]
+  package_ch_fusspflege_massagen -.-> module_src_features_practice_constants_translations_ts
+  module_src_features_practice_getTranslationAsync_ts["src/features/practice/getTranslationAsync.ts"]
+  package_ch_fusspflege_massagen -.-> module_src_features_practice_getTranslationAsync_ts
+  module_src_features_practice_getTranslationAsync_ts --> module_src_features_practice_constants_translations_ts
