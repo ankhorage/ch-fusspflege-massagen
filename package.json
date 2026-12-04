@@ -1,0 +1,39 @@
+{
+  "name": "ch-fusspflege-massagen",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Bilingual practice website in Wiesendangen.",
+  "packageManager": "bun@1.4.5",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "check-types": "tsc --noEmit",
+    "lint": "ankhorage-eslint . --max-warnings=0",
+    "format": "ankhorage-prettier --write .",
+    "format:check": "ankhorage-prettier --check .",
+    "knip:check": "ankhorage-knip",
+    "doctor": "ankhorage-doctor",
+    "docs": "paradox"
+  },
+  "dependencies": {
+    "next": "^16.3.8",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "i18next": "^25.0.0",
+    "next-themes": "^0.4.6",
+    "motion": "^12.23.0"
+  },
+  "devDependencies": {
+    "@ankhorage/devtools": "^2.12.22",
+    "@ankhorage/doctor": "^0.15.28",
+    "@ankhorage/paradox": "^0.6.2",
+    "@tailwindcss/postcss": "^4.3.5",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~6.0.3",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0"
+  }
+}
