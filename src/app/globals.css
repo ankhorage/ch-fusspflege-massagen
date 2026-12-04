@@ -916,14 +916,6 @@ footer p {
     color-mix(in srgb, var(--bg) 65%, transparent)
   );
 }
-[data-design='elegance'] .page-hero-container {
-  justify-items: center;
-  text-align: center;
-}
-[data-design='elegance'] .page-hero-copy h1,
-[data-design='elegance'] .page-hero-title {
-  max-width: 18ch;
-}
 [data-design='care'] .page-hero {
   height: clamp(320px, 38vw, 460px);
   border-block: 1px solid var(--line);
