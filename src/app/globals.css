@@ -1198,11 +1198,11 @@ footer p {
 }
 .home-contact {
   position: relative;
-  left: 50%;
-  width: 100vw;
-  margin: 0 0 0 -50vw;
+  margin-inline: calc(-1 * var(--page-layout-inline-padding));
   padding: 0;
   background: var(--accent);
+  box-shadow: 0 0 0 100vmax var(--accent);
+  clip-path: inset(0 -100vmax);
   color: var(--on);
 }
 .home-contact-inner {
@@ -1235,6 +1235,7 @@ footer p {
   box-shadow: none;
 }
 .home-contact .contact,
+.home-contact .contact .eyebrow,
 .home-contact .phone {
   color: var(--on);
 }
@@ -1415,6 +1416,7 @@ main[data-route='home'] + footer {
     min-height: 72px;
   }
   .service-teasers,
+  [data-design='elegance'] .service-teasers,
   [data-design='care'] .service-teasers,
   .home-introduction-inner,
   [data-design='elegance'] .home-introduction-inner,
@@ -1422,7 +1424,9 @@ main[data-route='home'] + footer {
   .home-contact-inner {
     grid-template-columns: 1fr;
   }
-  .home-gifts {
+  .home-gifts,
+  [data-design='elegance'] .home-gifts,
+  [data-design='care'] .home-gifts {
     grid-template-columns: 1fr;
     margin: 48px 0 64px;
   }
