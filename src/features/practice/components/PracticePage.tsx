@@ -37,7 +37,7 @@ export function PracticePage({
         <span>{t('preview')}</span>
         <Controls locale={locale} />
       </div>
-      <main id="main">
+      <main id="main" data-route={routeKey}>
         <PracticePageContent booking={booking} locale={locale} routeKey={routeKey} t={t} />
       </main>
       <PracticeFooter locale={locale} t={t} />

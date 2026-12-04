@@ -232,11 +232,18 @@ function HomePanels({ locale, t }: { locale: Locale; t: Translation }) {
         <p>{t('visitsText')}</p>
       </section>
       <section className="panel home-panel home-gifts">
-        <h2>{t('gifts')}</h2>
-        <p>{t('giftsText')}</p>
-        <Link className="text-link" href={getRouteHref(locale, 'gifts')}>
-          {t('more')} ↗
-        </Link>
+        <PracticeImage
+          name="gift-envelope"
+          alt={t('giftsHeroImage')}
+          className="practice-photo gift-envelope"
+        />
+        <div className="home-gift-copy">
+          <h2>{t('gifts')}</h2>
+          <p>{t('giftsText')}</p>
+          <Link className="text-link" href={getRouteHref(locale, 'gifts')}>
+            {t('more')} ↗
+          </Link>
+        </div>
       </section>
     </div>
   );
