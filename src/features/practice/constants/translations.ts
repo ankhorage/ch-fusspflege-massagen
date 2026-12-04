@@ -1,3 +1,5 @@
+import { pageHeroTranslations } from './pageHeroTranslations';
+
 export const resources = {
   de: {
     translation: {
@@ -39,6 +41,7 @@ export const resources = {
         'Ich bin Barbara Seitz, Jahrgang 1967, und lebe mit meiner Familie in Wiesendangen. Im Januar 2007 habe ich meinen Traum von einer eigenen Praxis verwirklicht. In meinem gemütlichen Studio sind Sie herzlich willkommen.',
       contactText:
         'Für eine Terminvereinbarung rufen Sie mich am besten direkt an. Hausbesuche für die Fusspflege sind möglich.',
+      ...pageHeroTranslations.de,
       qualifications: 'Meine Ausbildungen',
       training1: '1999–2000 · Ausbildung zur Fusspflege',
       training2: '2000–2004 · Fussreflexzonentherapie',
@@ -184,6 +187,7 @@ export const resources = {
         'I am Barbara Seitz, born in 1967, and live with my family in Wiesendangen. In January 2007, I fulfilled my dream of opening my own practice. A warm welcome awaits you in my comfortable studio.',
       contactText:
         'The easiest way to arrange an appointment is to call me directly. Home visits for foot care are also available.',
+      ...pageHeroTranslations.en,
       qualifications: 'My qualifications',
       training1: '1999–2000 · Foot care training',
       training2: '2000–2004 · Foot reflexology',

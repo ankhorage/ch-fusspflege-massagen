@@ -137,13 +137,65 @@ const pageHeroConfig: PageHeroConfig = {
     ],
   },
   gifts: {
-    slides: [{ key: 'gifts', titleKey: 'gifts', descriptionKey: 'giftsText' }],
+    slides: [
+      heroSlide(
+        'gifts-gift-envelope',
+        'gifts',
+        'giftsText',
+        '/images/carousel/gifts/01-gift-envelope.webp',
+        'giftsHeroImage',
+      ),
+    ],
   },
   about: {
-    slides: [{ key: 'about', titleKey: 'about', descriptionKey: 'aboutText' }],
+    slides: [
+      heroSlide(
+        'about-wellness-portrait',
+        'about',
+        'aboutText',
+        '/images/carousel/about/01-wellness-portrait.webp',
+        'aboutWellnessPortraitImage',
+      ),
+      heroSlide(
+        'about-treatment-preparation',
+        'about',
+        'aboutText',
+        '/images/carousel/about/02-treatment-preparation.webp',
+        'aboutTreatmentPreparationImage',
+      ),
+      heroSlide(
+        'about-personal-care',
+        'about',
+        'aboutText',
+        '/images/carousel/about/03-personal-care.webp',
+        'aboutPersonalCareImage',
+      ),
+    ],
   },
   contact: {
-    slides: [{ key: 'contact', titleKey: 'contact', descriptionKey: 'contactText' }],
+    slides: [
+      heroSlide(
+        'contact-appointment-planner',
+        'contact',
+        'contactText',
+        '/images/carousel/contact/01-appointment-planner.webp',
+        'contactAppointmentPlannerImage',
+      ),
+      heroSlide(
+        'contact-welcoming-interior',
+        'contact',
+        'contactText',
+        '/images/carousel/contact/02-welcoming-interior.webp',
+        'contactWelcomingInteriorImage',
+      ),
+      heroSlide(
+        'contact-phone-appointment',
+        'contact',
+        'contactText',
+        '/images/carousel/contact/03-phone-appointment.webp',
+        'contactPhoneAppointmentImage',
+      ),
+    ],
   },
   legal: {
     slides: [{ key: 'legal', titleKey: 'legal', descriptionKey: 'legalText' }],
@@ -164,6 +216,7 @@ function heroSlide(
   titleKey: TranslationKey,
   descriptionKey: TranslationKey | undefined,
   src: string,
+  altKey: TranslationKey = titleKey,
 ): PageHeroSlideConfig {
-  return { key, titleKey, descriptionKey, image: { src, altKey: titleKey, position: 'center' } };
+  return { key, titleKey, descriptionKey, image: { src, altKey, position: 'center' } };
 }
