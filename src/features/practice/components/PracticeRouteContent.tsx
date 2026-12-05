@@ -4,7 +4,6 @@ import { getRouteHref, type Locale, practice } from '../constants/catalogue';
 import type { getTranslationAsync } from '../getTranslationAsync';
 import PracticeImage from './PracticeImage';
 export { GiftContent } from './GiftContent';
-import PriceTable from './PriceTable';
 
 type Translation = Awaited<ReturnType<typeof getTranslationAsync>>;
 /*** Render the home page service and practice introduction content. */
@@ -17,21 +16,6 @@ export function HomeContent({ locale, t }: { locale: Locale; t: Translation }) {
       <HomePanels locale={locale} t={t} />
       <HomeContact t={t} />
     </>
-  );
-}
-
-/*** Render all three treatment price summaries. */
-export function PricesContent({ t }: { t: Translation }) {
-  return (
-    <div className="duo">
-      {(['feet', 'hands', 'massage'] as const).map((category) => (
-        <section className="panel" key={category}>
-          <h2>{t(category)}</h2>
-          <PriceTable category={category} t={t} />
-        </section>
-      ))}
-      <p className="note">{t('note')}</p>
-    </div>
   );
 }
 

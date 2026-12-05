@@ -7,7 +7,8 @@ import ContactContent from './ContactContent';
 import FootCareContent from './FootCareContent';
 import ManicureContent from './ManicureContent';
 import MassageContent from './MassageContent';
-import { GiftContent, HomeContent, PricesContent } from './PracticeRouteContent';
+import { GiftContent, HomeContent } from './PracticeRouteContent';
+import { PricesContent } from './PricesContent';
 import Reveal from './Reveal';
 
 type Translation = Awaited<ReturnType<typeof getTranslationAsync>>;
