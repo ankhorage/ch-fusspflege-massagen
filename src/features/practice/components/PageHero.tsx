@@ -4,60 +4,59 @@ import { Carousel, type CarouselSlide } from '@ankhorage/zora/web/carousel';
 import { ZoraProvider } from '@ankhorage/zora/web/runtime';
 import Image from 'next/image';
 import { useTheme } from 'next-themes';
-import { type ReactNode, useState } from 'react';
+import type { ReactNode } from 'react';
 
 export interface PageHeroSlide {
   key: string;
-  title: string;
-  description?: string;
-  image?: {
+  image: {
     src: string;
     alt: string;
     position: string;
   };
 }
 
-/*** Render canonical, accessible Carousel hero content while delegating theme mode to next-themes. */
+/*** Render persistent hero copy over an image-only ZORA Carousel. */
 export default function PageHero({
+  title,
+  description,
   slides,
   children,
 }: {
+  title: string;
+  description?: string;
   slides: readonly PageHeroSlide[];
   children?: ReactNode;
 }) {
   const { resolvedTheme } = useTheme();
   const mode = resolvedTheme === 'dark' ? 'dark' : 'light';
-  const [activeIndex, setActiveIndex] = useState(0);
   return (
-    <section className="page-hero" aria-label={slides[0]?.title}>
-      <ZoraProvider mode={mode}>
-        <PageHeroCarousel slides={slides} activeIndex={activeIndex} onIndexChange={setActiveIndex}>
-          {children}
-        </PageHeroCarousel>
-      </ZoraProvider>
+    <section className="page-hero" aria-label={title}>
+      {slides.length > 0 && (
+        <div className="page-hero-carousel">
+          <ZoraProvider mode={mode}>
+            <PageHeroCarousel slides={slides} />
+          </ZoraProvider>
+        </div>
+      )}
+      <div className="page-hero-overlay">
+        <div className="page-hero-container">
+          <div className="page-hero-copy">
+            <h1>{title}</h1>
+            {description && <p className="lead">{description}</p>}
+            {children}
+          </div>
+        </div>
+      </div>
     </section>
   );
 }
 
-/*** Configures the ZORA Carousel from localized page hero slides. */
-function PageHeroCarousel({
-  slides,
-  activeIndex,
-  onIndexChange,
-  children,
-}: {
-  slides: readonly PageHeroSlide[];
-  activeIndex: number;
-  onIndexChange: (index: number) => void;
-  children?: ReactNode;
-}) {
+/*** Configure the image-only ZORA Carousel for localized hero media. */
+function PageHeroCarousel({ slides }: { slides: readonly PageHeroSlide[] }) {
   const hasMultipleSlides = slides.length > 1;
-  const carouselSlides = createCarouselSlides(slides, activeIndex, children);
   return (
     <Carousel
-      slides={carouselSlides}
-      index={activeIndex}
-      onIndexChange={onIndexChange}
+      slides={createCarouselSlides(slides)}
       autoPlay={hasMultipleSlides}
       loop={hasMultipleSlides}
       transition="fade"
@@ -77,35 +76,16 @@ function PageHeroCarousel({
   );
 }
 
-/*** Maps page content into the ZORA Carousel's public slide contract. */
-function createCarouselSlides(
-  slides: readonly PageHeroSlide[],
-  activeIndex: number,
-  children?: ReactNode,
-): readonly CarouselSlide[] {
-  return slides.map((slide, index) => ({
+/*** Map localized hero images into ZORA's image-only slide contract. */
+function createCarouselSlides(slides: readonly PageHeroSlide[]): readonly CarouselSlide[] {
+  return slides.map((slide) => ({
     key: slide.key,
-    source: slide.image?.src,
-    alt: slide.image?.alt,
-    content: (
-      <div className="page-hero-content">
-        <div className="page-hero-container">
-          <div className="page-hero-copy">
-            {index === activeIndex ? (
-              <h1>{slide.title}</h1>
-            ) : (
-              <p className="page-hero-title">{slide.title}</p>
-            )}
-            {slide.description && <p className="lead">{slide.description}</p>}
-            {index === 0 && children}
-          </div>
-        </div>
-      </div>
-    ),
+    source: slide.image.src,
+    alt: slide.image.alt,
   }));
 }
 
-/*** Renders an optional responsive image for each Carousel slide. */
+/*** Render optimized responsive images for the active ZORA Carousel slides. */
 function renderHeroImage(slides: readonly PageHeroSlide[]) {
   return (_: unknown, index: number) => {
     const image = slides.at(index)?.image;

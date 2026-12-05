@@ -1160,18 +1160,27 @@ footer p {
   }
 }
 .page-hero {
+  position: relative;
   height: clamp(360px, 48vw, 580px);
   overflow: hidden;
   background: linear-gradient(135deg, var(--soft), var(--art));
 }
-.page-hero-content {
-  position: relative;
+.page-hero-carousel,
+.page-hero-overlay {
+  position: absolute;
+  inset: 0;
+}
+.page-hero-carousel {
+  z-index: 0;
+}
+.page-hero-overlay {
   z-index: 1;
   display: grid;
   align-items: center;
   box-sizing: border-box;
   width: 100%;
   height: 100%;
+  pointer-events: none;
   background: linear-gradient(
     90deg,
     color-mix(in srgb, var(--bg) 86%, transparent),
@@ -1179,7 +1188,7 @@ footer p {
     color-mix(in srgb, var(--bg) 8%, transparent)
   );
 }
-:root.dark .page-hero-content {
+:root.dark .page-hero-overlay {
   background: linear-gradient(
     90deg,
     rgb(10 19 14 / 82%),
@@ -1194,6 +1203,7 @@ footer p {
 }
 .page-hero-copy {
   max-width: 62ch;
+  pointer-events: auto;
 }
 .page-hero-copy h1,
 .page-hero-title {
@@ -1209,7 +1219,7 @@ footer p {
   max-width: 50ch;
   color: var(--ink);
 }
-[data-design='elegance'] .page-hero-content {
+[data-design='elegance'] .page-hero-overlay {
   background: linear-gradient(
     180deg,
     color-mix(in srgb, var(--bg) 79%, transparent),
@@ -1222,7 +1232,7 @@ footer p {
   border-block: 1px solid var(--line);
   background: var(--surface);
 }
-[data-design='care'] .page-hero-content {
+[data-design='care'] .page-hero-overlay {
   background: linear-gradient(
     90deg,
     color-mix(in srgb, var(--surface) 88%, transparent),
