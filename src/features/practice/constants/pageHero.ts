@@ -5,203 +5,165 @@ type TranslationKey = keyof (typeof resources)['de']['translation'];
 
 interface PageHeroSlideConfig {
   key: string;
-  titleKey: TranslationKey;
-  descriptionKey?: TranslationKey;
-  image?: {
+  image: {
     src: string;
     altKey: TranslationKey;
     position: string;
   };
 }
 
-export type PageHeroConfig = Record<RouteKey, { slides: readonly PageHeroSlideConfig[] }>;
+interface PageHeroRouteConfig {
+  titleKey: TranslationKey;
+  descriptionKey?: TranslationKey;
+  slides: readonly PageHeroSlideConfig[];
+}
 
-/*** Define the localized Carousel content for every page hero. */
+export type PageHeroConfig = Record<RouteKey, PageHeroRouteConfig>;
+
+/*** Define static copy and animated image media for every page hero. */
 const pageHeroConfig: PageHeroConfig = {
   home: {
+    titleKey: 'headline',
+    descriptionKey: 'intro',
     slides: [
-      heroSlide('home-wellness', 'headline', 'intro', '/images/carousel/home/01-wellness.webp'),
-      heroSlide('home-foot-care', 'headline', 'intro', '/images/carousel/home/02-foot-care.webp'),
-      heroSlide(
-        'home-back-massage',
-        'headline',
-        'intro',
-        '/images/carousel/home/03-back-massage.webp',
-      ),
+      heroSlide('home-wellness', '/images/carousel/home/01-wellness.webp', 'headline'),
+      heroSlide('home-foot-care', '/images/carousel/home/02-foot-care.webp', 'headline'),
+      heroSlide('home-back-massage', '/images/carousel/home/03-back-massage.webp', 'headline'),
     ],
   },
   feet: {
+    titleKey: 'feet',
+    descriptionKey: 'feetText',
     slides: [
       heroSlide(
         'feet-professional-care',
-        'feet',
-        'feetText',
         '/images/carousel/foot-care/01-professional-care.webp',
-      ),
-      heroSlide(
-        'feet-foot-bath',
         'feet',
-        'feetText',
-        '/images/carousel/foot-care/02-foot-bath.webp',
       ),
+      heroSlide('feet-foot-bath', '/images/carousel/foot-care/02-foot-bath.webp', 'feet'),
       heroSlide(
         'feet-finished-pedicure',
-        'feet',
-        'feetText',
         '/images/carousel/foot-care/03-finished-pedicure.webp',
+        'feet',
       ),
       heroSlide(
         'feet-pedicure-detail',
-        'feet',
-        'feetText',
         '/images/carousel/foot-care/04-pedicure-detail.webp',
-      ),
-      heroSlide(
-        'feet-nail-care',
         'feet',
-        'feetText',
-        '/images/carousel/foot-care/05-nail-care.webp',
       ),
+      heroSlide('feet-nail-care', '/images/carousel/foot-care/05-nail-care.webp', 'feet'),
       heroSlide(
         'feet-professional-pedicure',
-        'feet',
-        'feetText',
         '/images/carousel/foot-care/06-professional-pedicure.webp',
+        'feet',
       ),
       heroSlide(
         'feet-floral-foot-bath',
-        'feet',
-        'feetText',
         '/images/carousel/foot-care/07-floral-foot-bath.webp',
+        'feet',
       ),
       heroSlide(
         'feet-relaxing-foot-bath',
-        'feet',
-        'feetText',
         '/images/carousel/foot-care/08-relaxing-foot-bath.webp',
+        'feet',
       ),
     ],
   },
   hands: {
+    titleKey: 'hands',
+    descriptionKey: 'handsText',
     slides: [
-      heroSlide(
-        'hands-nail-care',
-        'hands',
-        'handsText',
-        '/images/carousel/manicure/01-nail-care.webp',
-      ),
-      heroSlide(
-        'hands-hand-massage',
-        'hands',
-        'handsText',
-        '/images/carousel/manicure/02-hand-massage.webp',
-      ),
+      heroSlide('hands-nail-care', '/images/carousel/manicure/01-nail-care.webp', 'hands'),
+      heroSlide('hands-hand-massage', '/images/carousel/manicure/02-hand-massage.webp', 'hands'),
       heroSlide(
         'hands-finished-manicure',
-        'hands',
-        'handsText',
         '/images/carousel/manicure/03-finished-manicure.webp',
+        'hands',
       ),
     ],
   },
   massage: {
+    titleKey: 'massage',
+    descriptionKey: 'massageText',
     slides: [
-      heroSlide(
-        'massage-body',
-        'massage',
-        'massageText',
-        '/images/carousel/massage/01-body-massage.webp',
-      ),
-      heroSlide(
-        'massage-neck',
-        'massage',
-        'massageText',
-        '/images/carousel/massage/02-neck-massage.webp',
-      ),
+      heroSlide('massage-body', '/images/carousel/massage/01-body-massage.webp', 'massage'),
+      heroSlide('massage-neck', '/images/carousel/massage/02-neck-massage.webp', 'massage'),
       heroSlide(
         'massage-foot-reflexology',
-        'massage',
-        'massageText',
         '/images/carousel/massage/03-foot-reflexology.webp',
+        'massage',
       ),
     ],
   },
   prices: {
+    titleKey: 'prices',
+    descriptionKey: 'pricesText',
     slides: [
-      heroSlide(
-        'prices-wellness',
-        'prices',
-        'pricesText',
-        '/images/carousel/prices/01-wellness-still-life.webp',
-      ),
+      heroSlide('prices-wellness', '/images/carousel/prices/01-wellness-still-life.webp', 'prices'),
     ],
   },
   gifts: {
+    titleKey: 'gifts',
+    descriptionKey: 'giftsText',
     slides: [
       heroSlide(
         'gifts-gift-envelope',
-        'gifts',
-        'giftsText',
         '/images/carousel/gifts/01-gift-envelope.webp',
         'giftsHeroImage',
       ),
     ],
   },
   about: {
+    titleKey: 'about',
+    descriptionKey: 'aboutText',
     slides: [
       heroSlide(
         'about-wellness-portrait',
-        'about',
-        'aboutText',
         '/images/carousel/about/01-wellness-portrait.webp',
         'aboutWellnessPortraitImage',
       ),
       heroSlide(
         'about-treatment-preparation',
-        'about',
-        'aboutText',
         '/images/carousel/about/02-treatment-preparation.webp',
         'aboutTreatmentPreparationImage',
       ),
       heroSlide(
         'about-personal-care',
-        'about',
-        'aboutText',
         '/images/carousel/about/03-personal-care.webp',
         'aboutPersonalCareImage',
       ),
     ],
   },
   contact: {
+    titleKey: 'contact',
+    descriptionKey: 'contactText',
     slides: [
       heroSlide(
         'contact-appointment-planner',
-        'contact',
-        'contactText',
         '/images/carousel/contact/01-appointment-planner.webp',
         'contactAppointmentPlannerImage',
       ),
       heroSlide(
         'contact-welcoming-interior',
-        'contact',
-        'contactText',
         '/images/carousel/contact/02-welcoming-interior.webp',
         'contactWelcomingInteriorImage',
       ),
       heroSlide(
         'contact-phone-appointment',
-        'contact',
-        'contactText',
         '/images/carousel/contact/03-phone-appointment.webp',
         'contactPhoneAppointmentImage',
       ),
     ],
   },
   legal: {
-    slides: [{ key: 'legal', titleKey: 'legal', descriptionKey: 'legalIntro' }],
+    titleKey: 'legal',
+    descriptionKey: 'legalIntro',
+    slides: [],
   },
   privacy: {
-    slides: [{ key: 'privacy', titleKey: 'privacy', descriptionKey: 'privacyIntro' }],
+    titleKey: 'privacy',
+    descriptionKey: 'privacyIntro',
+    slides: [],
   },
 };
 
@@ -210,13 +172,7 @@ export function getPageHeroConfig(routeKey: RouteKey) {
   return Object.entries(pageHeroConfig).find(([key]) => key === routeKey)?.[1];
 }
 
-/*** Define an image-backed hero slide with a localized page label. */
-function heroSlide(
-  key: string,
-  titleKey: TranslationKey,
-  descriptionKey: TranslationKey | undefined,
-  src: string,
-  altKey: TranslationKey = titleKey,
-): PageHeroSlideConfig {
-  return { key, titleKey, descriptionKey, image: { src, altKey, position: 'center' } };
+/*** Define one image-backed hero slide with localized alternative text. */
+function heroSlide(key: string, src: string, altKey: TranslationKey): PageHeroSlideConfig {
+  return { key, image: { src, altKey, position: 'center' } };
 }

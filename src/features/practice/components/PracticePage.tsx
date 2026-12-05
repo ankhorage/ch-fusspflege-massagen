@@ -31,7 +31,11 @@ export function PracticePage({
         {t('skipToContent')}
       </a>
       <PracticeHeader booking={booking} locale={locale} routeKey={routeKey} t={t} />
-      <PageHero slides={localizeHeroSlides(heroConfig, t)}>
+      <PageHero
+        description={heroConfig.descriptionKey ? t(heroConfig.descriptionKey) : undefined}
+        slides={localizeHeroSlides(heroConfig, t)}
+        title={t(heroConfig.titleKey)}
+      >
         {routeKey === 'home' ? <HomeActions booking={booking} locale={locale} t={t} /> : undefined}
       </PageHero>
       <main id="main" data-route={routeKey}>
@@ -167,18 +171,14 @@ function HomeActions({
   );
 }
 
-/*** Localize centralized hero configuration for the ZORA Carousel boundary. */
+/*** Localize centralized hero image configuration for the ZORA Carousel boundary. */
 function localizeHeroSlides(
   config: PageHeroConfig[RouteKey],
   t: Translation,
 ): readonly PageHeroSlide[] {
   return config.slides.map((slide) => ({
     key: slide.key,
-    title: t(slide.titleKey),
-    description: slide.descriptionKey ? t(slide.descriptionKey) : undefined,
-    image: slide.image
-      ? { src: slide.image.src, alt: t(slide.image.altKey), position: slide.image.position }
-      : undefined,
+    image: { src: slide.image.src, alt: t(slide.image.altKey), position: slide.image.position },
   }));
 }
 
