@@ -126,8 +126,11 @@ export function createSiteMetadata({
   routeKey: RouteKey;
   routePath: Record<Locale, string>;
 }): Metadata {
-  const content = metadataByRoute[routeKey][locale];
-  const canonical = createAbsoluteUrl(configuration.canonicalOrigin, routePath[locale]);
+  const localizedMetadata = Object.entries(metadataByRoute).find(([key]) => key === routeKey)?.[1];
+  if (localizedMetadata === undefined) throw new Error(`Missing metadata for ${routeKey}.`);
+  const content = locale === 'de' ? localizedMetadata.de : localizedMetadata.en;
+  const localizedPath = locale === 'de' ? routePath.de : routePath.en;
+  const canonical = createAbsoluteUrl(configuration.canonicalOrigin, localizedPath);
   return {
     title: content.title,
     description: content.description,

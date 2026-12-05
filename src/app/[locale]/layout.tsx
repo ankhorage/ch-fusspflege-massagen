@@ -4,8 +4,8 @@ import localFont from 'next/font/local';
 import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
 
-import { getSearchConfiguration } from '../../features/seo/getSearchConfiguration';
 import Theme from '../../features/practice/components/Theme';
+import { getSearchConfiguration } from '../../features/seo/getSearchConfiguration';
 
 const dmSans = localFont({
   src: '../fonts/dm-sans-latin.woff2',

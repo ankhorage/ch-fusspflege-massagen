@@ -10,7 +10,7 @@ export function createSitemapMetadata(
   if (!configuration.indexable || configuration.canonicalOrigin === undefined) return [];
   return routes.flatMap((route) =>
     (['de', 'en'] as const).map((locale) => {
-      const slug = route.slugs[locale];
+      const slug = locale === 'de' ? route.slugs.de : route.slugs.en;
       return { url: `${configuration.canonicalOrigin}/${locale}${slug ? `/${slug}` : ''}` };
     }),
   );
