@@ -3,15 +3,11 @@ import type { ReactNode } from 'react';
 import type { Locale, RouteKey } from '../constants/catalogue';
 import type { getTranslationAsync } from '../getTranslationAsync';
 import { AboutContent } from './AboutContent';
+import ContactContent from './ContactContent';
 import FootCareContent from './FootCareContent';
 import ManicureContent from './ManicureContent';
 import MassageContent from './MassageContent';
-import {
-  ContactContent,
-  GiftContent,
-  HomeContent,
-  PricesContent,
-} from './PracticeRouteContent';
+import { GiftContent, HomeContent, PricesContent } from './PracticeRouteContent';
 import Reveal from './Reveal';
 
 type Translation = Awaited<ReturnType<typeof getTranslationAsync>>;
