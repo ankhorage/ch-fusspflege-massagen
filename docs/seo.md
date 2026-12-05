@@ -99,6 +99,22 @@ already below the 0.1 field target in this single lab observation. No CrUX,
 Search Console, or other field dataset is available for this preview, so the
 LCP <= 2.5 s and INP <= 200 ms p75 targets remain unverified.
 
+## WU05 — Images, fonts and social assets
+
+All supplied photography is local WebP with intrinsic dimensions. The image
+component now uses Next.js optimization instead of bypassing it; responsive
+`sizes` remain declared, while the first hero image stays explicitly preloaded
+through `priority`. Decorative service-teaser images have empty alternative
+text; informative practice and carousel images use localized text.
+
+The three existing local WOFF2 fonts are loaded via `next/font/local`, which
+provides stable font preloads and self-hosted delivery. No additional font,
+tracking, or image dependency was added.
+
+No owner-approved Open Graph card or favicon source was supplied. The metadata
+surface is prepared to attach such approved assets later, but this work does
+not invent brand imagery or reuse treatment photographs as social cards.
+
 ### Search intent research
 
 The local intent terms below are content hypotheses derived from the verified
