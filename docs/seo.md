@@ -76,6 +76,29 @@ Metadata uses only existing, verified service and location information. It
 does not create routes, change visible treatment copy, prices, medical claims,
 or service-area assertions.
 
+## WU04 — Measured lab baseline
+
+Lighthouse 13.0.1 was run against the local production build for `/de` on
+5 December 2026 with headless Chrome. This is a reproducible lab run, not
+field p75 data and not a claim about a deployed host.
+
+| Category or metric       | Baseline |
+| ------------------------ | -------: |
+| Performance              |       66 |
+| Accessibility            |      100 |
+| Best practices           |       96 |
+| SEO                      |       66 |
+| First Contentful Paint   |    1.0 s |
+| Largest Contentful Paint |    2.9 s |
+| Total Blocking Time      | 2,260 ms |
+| Cumulative Layout Shift  |    0.004 |
+| Interactive              |    4.7 s |
+
+The primary lab opportunities are LCP and main-thread/script cost. CLS is
+already below the 0.1 field target in this single lab observation. No CrUX,
+Search Console, or other field dataset is available for this preview, so the
+LCP <= 2.5 s and INP <= 200 ms p75 targets remain unverified.
+
 ### Search intent research
 
 The local intent terms below are content hypotheses derived from the verified
