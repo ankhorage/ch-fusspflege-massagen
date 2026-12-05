@@ -1,9 +1,12 @@
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
 import { PracticePage } from '../../../features/practice/components/PracticePage';
-import { type Locale, routes } from '../../../features/practice/constants/catalogue';
+import { getRouteHref, type Locale, routes } from '../../../features/practice/constants/catalogue';
 import { getPageHeroConfig } from '../../../features/practice/constants/pageHero';
 import { getTranslationAsync } from '../../../features/practice/getTranslationAsync';
+import { createSiteMetadata } from '../../../features/seo/createSiteMetadata';
+import { getSearchConfiguration } from '../../../features/seo/getSearchConfiguration';
 
 interface Params {
   locale: string;
@@ -16,6 +19,23 @@ export function generateStaticParams({ params }: { params: { locale: string } })
   return routes.map((route) => {
     const slug = locale === 'de' ? route.slugs.de : route.slugs.en;
     return { slug: slug ? [slug] : [] };
+  });
+}
+
+/*** Generate unique localized metadata for each statically rendered practice route. */
+export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
+  const { locale, slug } = await params;
+  if (locale !== 'de' && locale !== 'en') notFound();
+  const route = routes.find(
+    (candidate) =>
+      (locale === 'de' ? candidate.slugs.de : candidate.slugs.en) === (slug ?? []).join('/'),
+  );
+  if (!route) notFound();
+  return createSiteMetadata({
+    configuration: getSearchConfiguration(),
+    locale,
+    routeKey: route.key,
+    routePath: { de: getRouteHref('de', route.key), en: getRouteHref('en', route.key) },
   });
 }
 

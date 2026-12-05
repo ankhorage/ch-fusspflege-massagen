@@ -2,6 +2,7 @@ import { expect, test } from 'bun:test';
 
 import { createRobotsMetadata } from './createRobotsMetadata';
 import { createSitemapMetadata } from './createSitemapMetadata';
+import { createSiteMetadata } from './createSiteMetadata';
 
 test('keeps crawler access closed until the explicit launch configuration is enabled', () => {
   const configuration = { indexable: false };
@@ -10,6 +11,26 @@ test('keeps crawler access closed until the explicit launch configuration is ena
     rules: { userAgent: '*', disallow: '/' },
   });
   expect(createSitemapMetadata(configuration)).toEqual([]);
+});
+
+test('builds canonical and reciprocal language metadata from one localized route', () => {
+  const metadata = createSiteMetadata({
+    configuration: { canonicalOrigin: 'https://example.ch', indexable: true },
+    locale: 'de',
+    routeKey: 'feet',
+    routePath: { de: '/de/fusspflege', en: '/en/foot-care' },
+  });
+
+  expect(metadata.title).toBe('Fusspflege');
+  expect(metadata.alternates).toEqual({
+    canonical: 'https://example.ch/de/fusspflege',
+    languages: {
+      'de-CH': 'https://example.ch/de/fusspflege',
+      en: 'https://example.ch/en/foot-care',
+      'x-default': 'https://example.ch/de/fusspflege',
+    },
+  });
+  expect(metadata.robots).toEqual({ index: true, follow: true });
 });
 
 test('lists exactly the twenty localized canonical routes for an enabled customer domain', () => {
