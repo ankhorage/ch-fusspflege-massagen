@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
 
 import Theme from '../../features/practice/components/Theme';
+import { getSearchConfiguration } from '../../features/seo/getSearchConfiguration';
 
 const dmSans = localFont({
   src: '../fonts/dm-sans-latin.woff2',
@@ -25,7 +26,10 @@ const cormorantGaramond = localFont({
 });
 export const metadata = {
   title: { default: 'Barbara Seitz – Fusspflege & Massagen', template: '%s | Barbara Seitz' },
-  robots: { index: false, follow: false },
+  robots: {
+    index: getSearchConfiguration().indexable,
+    follow: getSearchConfiguration().indexable,
+  },
 };
 /*** Generate both supported language roots. */
 export function generateStaticParams() {

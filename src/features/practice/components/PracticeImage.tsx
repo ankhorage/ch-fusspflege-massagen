@@ -52,7 +52,6 @@ export default function PracticeImage({
         width={width}
         height={height}
         sizes="(max-width: 760px) 100vw, 45vw"
-        unoptimized
       />
     </div>
   );

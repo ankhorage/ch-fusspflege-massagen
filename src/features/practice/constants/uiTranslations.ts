@@ -9,6 +9,8 @@ export const uiTranslations = {
     designNatural: 'Gestaltung: Natural Wellness',
     mainNavigation: 'Hauptnavigation',
     menu: 'Menü',
+    pauseCarousel: 'Karussell anhalten',
+    resumeCarousel: 'Karussell fortsetzen',
     skipToContent: 'Zum Inhalt',
   },
   en: {
@@ -20,6 +22,8 @@ export const uiTranslations = {
     designNatural: 'Design: Natural Wellness',
     mainNavigation: 'Main navigation',
     menu: 'Menu',
+    pauseCarousel: 'Pause carousel',
+    resumeCarousel: 'Resume carousel',
     skipToContent: 'Skip to content',
   },
 } as const;
