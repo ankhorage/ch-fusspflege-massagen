@@ -6,7 +6,8 @@ import type { PageHeroConfig } from '../constants/pageHero';
 import type { getTranslationAsync } from '../getTranslationAsync';
 import Controls from './Controls';
 import PageHero, { type PageHeroSlide } from './PageHero';
-import PracticeNavigation from './PracticeNavigation';
+import { PhoneLink } from './PhoneLink';
+import PracticeNavigation, { type NavigationLabel } from './PracticeNavigation';
 import { PracticePageContent } from './PracticePageContent';
 
 type Translation = Awaited<ReturnType<typeof getTranslationAsync>>;
@@ -27,16 +28,12 @@ export function PracticePage({
   return (
     <>
       <a className="skip" href="#main">
-        {locale === 'de' ? 'Zum Inhalt' : 'Skip to content'}
+        {t('skipToContent')}
       </a>
       <PracticeHeader booking={booking} locale={locale} routeKey={routeKey} t={t} />
       <PageHero slides={localizeHeroSlides(heroConfig, t)}>
         {routeKey === 'home' ? <HomeActions booking={booking} locale={locale} t={t} /> : undefined}
       </PageHero>
-      <div className="preview">
-        <span>{t('preview')}</span>
-        <Controls locale={locale} />
-      </div>
       <main id="main" data-route={routeKey}>
         <PracticePageContent booking={booking} locale={locale} routeKey={routeKey} t={t} />
       </main>
@@ -61,27 +58,59 @@ function PracticeHeader({
     <header>
       <div className="header-inner">
         <PracticeBrand locale={locale} t={t} />
-        <LocaleNavigation locale={locale} routeKey={routeKey} />
+        <div className="header-preferences">
+          <LocaleNavigation locale={locale} routeKey={routeKey} />
+          <Controls
+            labels={{
+              appearanceDark: t('appearanceDark'),
+              appearanceLight: t('appearanceLight'),
+              appearanceSystem: t('appearanceSystem'),
+              designCare: t('designCare'),
+              designElegance: t('designElegance'),
+              designNatural: t('designNatural'),
+            }}
+          />
+        </div>
         {booking}
       </div>
-      <PracticeNavigation
-        currentRoute={routeKey}
-        labels={
-          new Map([
-            ['treatments', t('treatments')],
-            ['feet', t('feet')],
-            ['hands', t('hands')],
-            ['massage', t('massage')],
-            ['prices', t('prices')],
-            ['gifts', t('gifts')],
-            ['about', t('about')],
-            ['contact', t('contact')],
-          ])
-        }
-        locale={locale}
-      />
+      <LocalizedNavigation locale={locale} routeKey={routeKey} t={t} />
     </header>
   );
+}
+
+/*** Render the primary navigation with its complete localised label set. */
+function LocalizedNavigation({
+  locale,
+  routeKey,
+  t,
+}: {
+  locale: Locale;
+  routeKey: RouteKey;
+  t: Translation;
+}) {
+  return (
+    <PracticeNavigation
+      currentRoute={routeKey}
+      labels={createNavigationLabels(t)}
+      locale={locale}
+      menuLabel={t('menu')}
+      navigationLabel={t('mainNavigation')}
+    />
+  );
+}
+
+/*** Collect all navigation labels from the canonical translation resource. */
+function createNavigationLabels(t: Translation) {
+  return new Map<NavigationLabel, string>([
+    ['treatments', t('treatments')],
+    ['feet', t('feet')],
+    ['hands', t('hands')],
+    ['massage', t('massage')],
+    ['prices', t('prices')],
+    ['gifts', t('gifts')],
+    ['about', t('about')],
+    ['contact', t('contact')],
+  ]);
 }
 
 /*** Render the practice identity linked to the localized home page. */
@@ -115,11 +144,7 @@ function LocaleNavigation({ locale, routeKey }: { locale: Locale; routeKey: Rout
 
 /*** Render the reusable telephone appointment action. */
 function AppointmentLink({ label }: { label: string }) {
-  return (
-    <a className="button primary" href={practice.tel}>
-      {label} ↗
-    </a>
-  );
+  return <PhoneLink className="button primary" label={label} />;
 }
 
 /*** Render home-only calls to action inside the hero. */
@@ -166,7 +191,7 @@ function PracticeFooter({ locale, t }: { locale: Locale; t: Translation }) {
         <p>
           {practice.street} · {practice.town}
         </p>
-        <a href={practice.tel}>{practice.phone}</a>
+        <PhoneLink />
       </div>
       <div className="flex flex-wrap gap-5">
         {(['home', 'contact', 'legal', 'privacy'] as const).map((key) => (
@@ -178,8 +203,8 @@ function PracticeFooter({ locale, t }: { locale: Locale; t: Translation }) {
       <div className="footer-bottom">
         <p>© {new Date().getFullYear()} Barbara Seitz</p>
         <p>
-          Design &amp; development by{' '}
-          <a href="https://ankhorage.com/">
+          {t('attribution')}{' '}
+          <a href="https://ankhorage.com/" rel="noopener noreferrer" target="_blank">
             <strong>ankhorage.com</strong>
           </a>
         </p>

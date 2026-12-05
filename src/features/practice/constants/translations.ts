@@ -1,4 +1,6 @@
+import { legalTranslations } from './legalTranslations';
 import { pageHeroTranslations } from './pageHeroTranslations';
+import { uiTranslations } from './uiTranslations';
 
 export const resources = {
   de: {
@@ -6,7 +8,7 @@ export const resources = {
       home: 'Startseite',
       treatments: 'Leistungen',
       feet: 'Fusspflege',
-      hands: 'Manicure',
+      hands: 'Maniküre',
       massage: 'Massagen',
       visits: 'Hausbesuche',
       prices: 'Preise',
@@ -14,7 +16,7 @@ export const resources = {
       about: 'Über mich',
       contact: 'Kontakt & Anfahrt',
       legal: 'Impressum',
-      privacy: 'Datenschutz',
+      privacy: 'Datenschutzerklärung',
       headline: 'Zeit für Sie. Zeit zum Wohlfühlen.',
       intro:
         'Professionelle Fusspflege, gepflegte Hände und wohltuende Massagen – in persönlicher, ruhiger Atmosphäre.',
@@ -28,7 +30,7 @@ export const resources = {
       feetText:
         'Fussbad, Nägel kürzen und feilen, Nagelfalz reinigen, Hornhautpflege und Eincremen. Auf Wunsch Lackierung, Peeling oder Massage. Beratung bei eingewachsenen Zehennägeln und Nageldeformationen.',
       handsText:
-        'Kurze, klassische oder luxuriöse Manicure. Handbad, Nagelform, Nagelhautpflege und Eincremen; bei der klassischen Manicure zusätzlich Peeling, Klarlack und Handmassage. De Luxe mit Aromaparaffin.',
+        'Kurze, klassische oder luxuriöse Maniküre. Handbad, Nagelform, Nagelhautpflege und Eincremen; bei der klassischen Maniküre zusätzlich Peeling, Klarlack und Handmassage. Die luxuriöse Maniküre umfasst zusätzlich Aromaparaffin.',
       massageText:
         'Eine Auszeit für Körper und Geist: klassisch-intuitive Körpermassage, Fussreflexzonenmassage, Rückenmassage und Lymphdrainage über die Füsse.',
       visitsText:
@@ -36,12 +38,14 @@ export const resources = {
       pricesText:
         'Eine Übersicht der Behandlungen und Preise. Gerne berate ich Sie persönlich zur passenden Pflege.',
       giftsText:
-        'Machen Sie jemandem eine Freude. Verschenken Sie einen Gutschein für Fusspflege, Manicure oder Massage. Gerne bespreche ich die Details telefonisch.',
+        'Machen Sie jemandem eine Freude. Verschenken Sie einen Gutschein für Fusspflege, Maniküre oder Massage. Gerne bespreche ich die Details telefonisch.',
       aboutText:
         'Ich bin Barbara Seitz, Jahrgang 1967, und lebe mit meiner Familie in Wiesendangen. Im Januar 2007 habe ich meinen Traum von einer eigenen Praxis verwirklicht. In meinem gemütlichen Studio sind Sie herzlich willkommen.',
       contactText:
         'Für eine Terminvereinbarung rufen Sie mich am besten direkt an. Hausbesuche für die Fusspflege sind möglich.',
       ...pageHeroTranslations.de,
+      ...legalTranslations.de,
+      ...uiTranslations.de,
       qualifications: 'Meine Ausbildungen',
       training1: '1999–2000 · Ausbildung zur Fusspflege',
       training2: '2000–2004 · Fussreflexzonentherapie',
@@ -49,16 +53,16 @@ export const resources = {
         '2002–2003 · Klassisch-intuitive Körpermassage, Beckenbodenmassage, Hot-Stone-Massage und Thai-Fussmassage',
       training4: 'Weiterbildungen · Diabetisches Fusssyndrom (Seminar) und 3TO-Spangentechnik',
       footCare: 'Fusspflege',
-      combo: 'Fusspflege und Manicure',
+      combo: 'Fusspflege und Maniküre',
       footPolish: 'Fussnägel lackieren',
       prosthetic: 'Kunstnagelprothetik / Aufbau bei Nageldeformationen',
       footParaffin: 'Paraffinbad',
       french: 'Fuss-Permanent-French (jede weitere Behandlung)',
       brace: 'Spangentechnik pro Nagel',
       braceMove: 'Spange versetzen pro Nagel',
-      classic: 'Klassische Manicure',
-      deluxe: 'Manicure de Luxe',
-      short: 'Kurze Manicure',
+      classic: 'Klassische Maniküre',
+      deluxe: 'Luxuriöse Maniküre',
+      short: 'Kurze Maniküre',
       handParaffin: 'Paraffinpflege während der Fusspflege',
       handPolish: 'Zusätzliches Lackieren der Fingernägel',
       reflex: 'Fussreflexzonenmassage',
@@ -68,13 +72,7 @@ export const resources = {
       from: 'ab',
       more: 'Mehr erfahren',
       directions: 'Route planen',
-      note: 'Preise gemäss bisheriger Website; Aktualität wird vor dem definitiven Start bestätigt.',
-      preview: 'Designvorschau · Inhalte und Preise vorbehaltlich Freigabe',
-      legalText:
-        'Verantwortlich für den Inhalt: Barbara Seitz. Die rechtlichen Angaben werden vor der definitiven Veröffentlichung geprüft.',
-      privacyText:
-        'Die Designvorschau enthält keine Kontaktformulare oder eingebetteten Karten. Beim Öffnen externer Links gelten die Bestimmungen des jeweiligen Anbieters. Eine vollständige Datenschutzerklärung folgt vor dem definitiven Start.',
-      bathTitle: 'Fussbad & Pédicure',
+      bathTitle: 'Fussbad & Pediküre',
       bathText:
         'Ein wohltuendes Fussbad bereitet Haut und Nägel vor. Anschliessend werden die Nägel gekürzt und gefeilt, Nagelfalze gereinigt und Hornhaut gepflegt. Auf Wunsch folgen Peeling, Lackierung und Fussmassage.',
       paraffinTitle: 'Paraffinbad',
@@ -82,7 +80,7 @@ export const resources = {
         'Eine warme Paraffinpflege mit vorbereitendem Peeling und Creme ergänzt die Pflege trockener Hände und Füsse.',
       frenchTitle: 'Fuss-French Permanent',
       frenchText:
-        'French-Pédicure mit Gel auf gesunden Fussnägeln. Vor der ersten Anwendung wird eine Fusspflege empfohlen.',
+        'French-Pediküre mit Gel auf gesunden Fussnägeln. Vor der ersten Anwendung wird eine Fusspflege empfohlen.',
       specializedCare: 'Spezialbehandlungen',
       furtherFootCare: 'Weitere Angebote der Fusspflege',
       braceTitle: 'Eingewachsene Zehennägel & 3TO-Spangentechnik',
@@ -91,12 +89,12 @@ export const resources = {
       braceQualification: 'Zertifikat 3TO-Spangentechnik · 22. Juni 2007',
       diabeticQualification:
         'Tagesseminar Diabetisches Fusssyndrom – Untersuchungs- und Behandlungsmöglichkeiten · 23. Juni 2007',
-      classicTitle: 'Klassische Manicure',
+      classicTitle: 'Klassische Maniküre',
       classicText:
         'Handbad, Nagelform, Nagelhautpflege, sanftes Peeling, Klarlack und Handmassage.',
-      deluxeTitle: 'Manicure de Luxe',
-      deluxeText: 'Klassische Manicure mit zusätzlicher Aromaparaffinpflege.',
-      shortTitle: 'Kurze Manicure',
+      deluxeTitle: 'Luxuriöse Maniküre',
+      deluxeText: 'Klassische Maniküre mit zusätzlicher Aromaparaffinpflege.',
+      shortTitle: 'Kurze Maniküre',
       shortText: 'Handbad, Nagelform, Nagelhautpflege und Eincremen.',
       reflexTitle: 'Fussreflexzonenmassage',
       reflexText:
@@ -162,7 +160,7 @@ export const resources = {
       about: 'About me',
       contact: 'Contact & directions',
       legal: 'Legal notice',
-      privacy: 'Privacy',
+      privacy: 'Privacy policy',
       headline: 'Time for you. Time to feel good.',
       intro:
         'Professional foot care, beautiful hands and soothing massage in a personal, peaceful atmosphere.',
@@ -190,6 +188,8 @@ export const resources = {
       contactText:
         'The easiest way to arrange an appointment is to call me directly. Home visits for foot care are also available.',
       ...pageHeroTranslations.en,
+      ...legalTranslations.en,
+      ...uiTranslations.en,
       qualifications: 'My qualifications',
       training1: '1999–2000 · Foot care training',
       training2: '2000–2004 · Foot reflexology',
@@ -217,12 +217,6 @@ export const resources = {
       from: 'from',
       more: 'Learn more',
       directions: 'Get directions',
-      note: 'Prices from the previous website; current prices will be confirmed before launch.',
-      preview: 'Design preview · content and prices subject to approval',
-      legalText:
-        'Responsible for content: Barbara Seitz. Legal details will be reviewed before final publication.',
-      privacyText:
-        "This preview has no contact forms or embedded maps. External links are subject to the provider's terms. A full privacy notice will be added before launch.",
       bathTitle: 'Foot bath & pedicure',
       bathText:
         'A soothing foot bath prepares skin and nails. Nails are trimmed and filed, nail folds cleaned and calluses treated. Exfoliation, polish and foot massage are available on request.',

@@ -2,6 +2,7 @@ import Link from 'next/link';
 
 import { getRouteHref, type Locale, practice } from '../constants/catalogue';
 import type { getTranslationAsync } from '../getTranslationAsync';
+import { PhoneLink } from './PhoneLink';
 import PracticeImage from './PracticeImage';
 export { GiftContent } from './GiftContent';
 
@@ -138,7 +139,7 @@ function HomeContact({ t }: { t: Translation }) {
       <div className="home-contact-inner">
         <PracticeImage
           name="contact"
-          alt="Fussbad mit Blüten"
+          alt={t('footBathImage')}
           className="practice-photo detail-photo home-contact-image"
         />
         <ContactDetails t={t} />
@@ -162,9 +163,7 @@ function ContactDetails({ t }: { t: Translation }) {
         <p>{t('hours')}</p>
       </div>
       <div>
-        <a className="phone" href={practice.tel}>
-          {practice.phone}
-        </a>
+        <PhoneLink className="phone" />
         <p>
           <a
             className="button secondary"

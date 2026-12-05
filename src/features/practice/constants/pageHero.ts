@@ -198,10 +198,10 @@ const pageHeroConfig: PageHeroConfig = {
     ],
   },
   legal: {
-    slides: [{ key: 'legal', titleKey: 'legal', descriptionKey: 'legalText' }],
+    slides: [{ key: 'legal', titleKey: 'legal', descriptionKey: 'legalIntro' }],
   },
   privacy: {
-    slides: [{ key: 'privacy', titleKey: 'privacy', descriptionKey: 'privacyText' }],
+    slides: [{ key: 'privacy', titleKey: 'privacy', descriptionKey: 'privacyIntro' }],
   },
 };
 

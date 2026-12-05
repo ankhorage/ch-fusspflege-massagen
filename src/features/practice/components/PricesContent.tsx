@@ -1,6 +1,6 @@
 import type { TFunction } from 'i18next';
 
-import { practice } from '../constants/catalogue';
+import { PhoneLink } from './PhoneLink';
 import PriceTable from './PriceTable';
 
 type PriceCategory = 'feet' | 'hands' | 'massage';
@@ -12,7 +12,6 @@ export function PricesContent({ t }: { t: TFunction }) {
       <PriceSection category="feet" t={t} />
       <PriceSection category="hands" t={t} />
       <PriceSection category="massage" t={t} />
-      <p className="note">{t('note')}</p>
       <Appointment t={t} />
       <style>{priceStyles}</style>
     </div>
@@ -46,9 +45,7 @@ function Appointment({ t }: { t: TFunction }) {
     <section className="appointment" aria-labelledby="price-appointment-title">
       <p className="appointment-label">{t('tag')}</p>
       <h2 id="price-appointment-title">{t('book')}</h2>
-      <a className="phone" href={practice.tel}>
-        {practice.phone}
-      </a>
+      <PhoneLink className="phone" />
     </section>
   );
 }
