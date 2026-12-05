@@ -2,9 +2,9 @@ import type { ReactNode } from 'react';
 
 import type { Locale, RouteKey } from '../constants/catalogue';
 import type { getTranslationAsync } from '../getTranslationAsync';
+import { AboutContent } from './AboutContent';
 import FootCareContent from './FootCareContent';
 import {
-  AboutContent,
   ContactContent,
   GiftContent,
   HomeContent,

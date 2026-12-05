@@ -1,0 +1,193 @@
+.profile {
+  display: grid;
+  gap: clamp(4rem, 9vw, 8rem);
+}
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  color: var(--accent);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.introduction,
+.personal {
+  display: grid;
+  grid-template-columns: minmax(15rem, 0.8fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 7vw, 7rem);
+}
+
+.portrait {
+  margin: 0;
+  padding: 0.65rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 50% 50% 0 0;
+  background: var(--accent-soft);
+  box-shadow: var(--shadow);
+}
+
+.portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 36rem;
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+.introductionCopy {
+  max-width: 42rem;
+}
+
+.introductionCopy h2,
+.sectionHeading h2,
+.personal h2 {
+  margin: 0;
+  font-size: clamp(2.3rem, 5vw, 4.5rem);
+  line-height: 0.96;
+}
+
+.introductionCopy p:last-child,
+.personal p:last-child,
+.appointment p {
+  max-width: 42rem;
+  margin: 1.75rem 0 0;
+  font-size: clamp(1.05rem, 1.7vw, 1.3rem);
+  line-height: 1.7;
+}
+
+.qualifications,
+.certificates {
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+  border-block: 1px solid var(--line);
+}
+
+.sectionHeading {
+  max-width: 42rem;
+}
+
+.timeline {
+  display: grid;
+  gap: 0;
+  max-width: 62rem;
+  margin: clamp(2rem, 5vw, 4rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline li {
+  position: relative;
+  padding: 0 0 2rem 2.25rem;
+  border-left: 1px solid var(--accent);
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  line-height: 1.55;
+}
+
+.timeline li::before {
+  position: absolute;
+  top: 0.45rem;
+  left: -0.38rem;
+  width: 0.7rem;
+  height: 0.7rem;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  background: var(--accent);
+  content: '';
+}
+
+.timeline li:last-child {
+  padding-bottom: 0;
+}
+
+.certificateGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4vw, 4rem);
+  margin-top: clamp(2rem, 5vw, 4rem);
+}
+
+.certificate {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  margin: 0;
+}
+
+.certificateImage {
+  display: grid;
+  min-height: 22rem;
+  margin: 0;
+  padding: 1rem;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.certificateImage img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 34rem;
+  object-fit: contain;
+}
+
+.certificate figcaption {
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.dogs {
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.dogs img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.appointment {
+  display: grid;
+  justify-items: start;
+  padding: clamp(2rem, 5vw, 4rem);
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+}
+
+.appointment p {
+  margin-top: 0;
+}
+
+.appointment :global(.button) {
+  margin-top: 1.75rem;
+}
+
+@media (max-width: 760px) {
+  .introduction,
+  .personal,
+  .certificateGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .introduction,
+  .personal {
+    gap: 2rem;
+  }
+
+  .portrait {
+    max-width: 25rem;
+  }
+
+  .certificateImage {
+    min-height: 0;
+  }
+}
