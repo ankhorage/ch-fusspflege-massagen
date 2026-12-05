@@ -191,3 +191,47 @@ customer domain is verified and its owners grant the appropriate read access.
   citation, review, and service-area information before external setup.
 - Use production field data only after enough real-user traffic exists; lab
   measurements are not a substitute for CrUX or Search Console data.
+
+## WU11 — Google local-search preparation
+
+The repository-side preparation is complete. It is deliberately separate from
+the external launch operations below: no Google account, Google Business
+Profile, Search Console property, DNS record, sitemap submission, URL
+Inspection request, review, citation, or production indexing setting was
+changed for this work unit.
+
+### Verified business identity for external setup
+
+Use this identity consistently, and do not infer missing profile data:
+
+| Field | Verified value |
+| --- | --- |
+| Business name | Barbara Seitz |
+| Address | Römerhofstrasse 32, 8542 Wiesendangen, Switzerland |
+| Telephone | 079 310 30 11 |
+| Services represented by the site | Foot care, manicure, massage |
+
+The site does not evidence opening hours, a medical business classification,
+ratings, service-area boundaries, or a final customer-domain URL. Those fields
+must remain absent until the owner supplies verified information.
+
+### Deferred external launch checklist (A5)
+
+1. An authorized owner creates or claims the Google Business Profile with the
+   verified name, address, and telephone above, then selects the most accurate
+   Google-supported category and adds only verified service details.
+2. The owner verifies the canonical customer domain in Google Search Console.
+   Do not verify a Vercel or preview host as the production property.
+3. After the production customer domain and index gate have been explicitly
+   approved and deployed, submit that host's generated `/sitemap.xml` once.
+   Resubmission is only needed when the canonical route set materially changes.
+4. Use URL Inspection for representative German and English URLs after the
+   sitemap is reachable and crawlable. Treat inspection results as external
+   evidence, not as a substitute for the repository's fail-closed gate.
+5. Build local visibility through accurate, owner-approved local citations and
+   voluntary reviews from genuine customers. Never solicit, manufacture,
+   gate, or incentivize reviews in a way that violates platform policy.
+
+Search Console impressions, local-pack visibility, profile completeness,
+citations, reviews, and production indexing are therefore **deferred to A5**
+and unverified by this repository.
