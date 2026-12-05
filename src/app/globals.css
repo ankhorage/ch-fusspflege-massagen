@@ -933,27 +933,34 @@ footer p {
   white-space: nowrap;
 }
 .brace-chapter {
-  grid-column: 1/-1;
   min-width: 0;
+  margin: 0 0 112px;
 }
-.brace-chapter h3 {
-  margin-top: 24px;
-}
-.brace-intro {
+.brace-chapter-introduction {
   display: grid;
-  grid-template-columns: 1.4fr 1fr;
+  grid-template-columns: minmax(0, 1.2fr) minmax(15rem, 0.8fr);
   align-items: center;
-  gap: 32px;
+  gap: clamp(36px, 7vw, 112px);
+  padding: clamp(30px, 6vw, 76px);
+  border-block: 1px solid var(--line);
+  background: linear-gradient(135deg, var(--accent-soft), var(--surface));
 }
-.brace-intro figure {
-  max-width: 360px;
-  margin: 0 auto;
+.brace-intro-copy {
+  max-width: 65ch;
+}
+.brace-intro-copy h3 {
+  margin-top: 1.5rem;
+  font-size: clamp(1.3rem, 2.5vw, 1.8rem);
 }
 .brace-chapter figcaption {
   font-size: 0.8rem;
   color: var(--muted);
   line-height: 1.4;
   margin-top: 6px;
+}
+.brace-principle {
+  max-width: 420px;
+  margin: 0 auto;
 }
 .brace-chapter .practice-photo {
   margin-bottom: 0;
@@ -968,52 +975,112 @@ footer p {
   height: auto;
   object-fit: contain;
 }
+.brace-process {
+  margin-top: clamp(56px, 9vw, 128px);
+}
+.brace-process-heading {
+  display: grid;
+  grid-template-columns: minmax(12rem, 0.45fr) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 24px;
+  margin-bottom: 18px;
+}
+.brace-process-heading .eyebrow {
+  margin: 0;
+}
+.brace-process-heading h3 {
+  margin: 0;
+}
 .brace-phases {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  margin: 24px 0 40px;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 .brace-phase {
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: clamp(16px, 3vw, 28px);
+  display: grid;
+  grid-template-columns: minmax(14rem, 0.45fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 76px);
+  padding: clamp(28px, 5vw, 58px) 0;
+  border-top: 1px solid var(--line);
 }
 .brace-phase h4 {
-  font-size: 1.15rem;
-  font-weight: 600;
-  margin: 0 0 12px;
+  grid-column: 1;
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+  margin: 0;
+}
+.brace-phase > p {
+  grid-column: 1;
+  margin: 0;
 }
 .brace-photos {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+  gap: clamp(12px, 2vw, 20px);
+}
+.brace-example {
+  display: grid;
+  grid-template-columns: minmax(14rem, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(24px, 5vw, 76px);
+  margin-top: clamp(56px, 9vw, 128px);
+  padding-top: clamp(30px, 6vw, 76px);
+  border-top: 1px solid var(--line);
+}
+.brace-example h3 {
+  margin-top: 0;
+}
+.brace-example-comparison {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  gap: clamp(16px, 3vw, 32px);
 }
-.brace-example .comparison {
-  max-width: 480px;
-  margin: 24px 0;
+.brace-example-comparison figure {
+  margin: 0;
 }
 .brace-example .note {
+  grid-column: 1 / -1;
   max-width: 75ch;
 }
-.brace-chapter .brace-example figure img {
-  aspect-ratio: 1;
-  object-fit: contain;
-}
 @media (max-width: 760px) {
-  .brace-intro,
-  .brace-phases {
+  .brace-chapter {
+    margin-bottom: 64px;
+  }
+  .brace-chapter-introduction,
+  .brace-process-heading,
+  .brace-phase,
+  .brace-example {
     grid-template-columns: 1fr;
-    gap: 20px;
+  }
+  .brace-chapter-introduction {
+    gap: 28px;
+    padding: 28px 22px;
+  }
+  .brace-phase {
+    gap: 18px;
+  }
+  .brace-phase > p,
+  .brace-photos {
+    grid-column: 1;
+    grid-row: auto;
+    margin: 0;
+  }
+  .brace-photos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .brace-example {
+    gap: 28px;
   }
   .price-table col.price-qualifier {
-    width: 2.7em;
+    width: 2.5em;
   }
   .price-table col.price-currency {
-    width: 2.8em;
+    width: 2.7em;
   }
   .price-table col.price-amount {
-    width: 4.5em;
+    width: 4.2em;
   }
 }
 .page-hero {
@@ -1263,6 +1330,173 @@ main[data-route='home'] + footer {
   font-weight: 600;
 }
 
+.foot-care-introduction {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(18rem, 0.75fr);
+  align-items: center;
+  gap: clamp(36px, 7vw, 112px);
+  margin: 0 0 112px;
+}
+.foot-care-introduction-image {
+  margin: 0;
+}
+.foot-care-introduction-image img {
+  min-height: 460px;
+  object-fit: cover;
+}
+.foot-care-introduction-copy {
+  max-width: 48ch;
+}
+.foot-care-specialties {
+  margin: 0 0 112px;
+}
+.foot-care-specialties + .brace-chapter {
+  margin-bottom: 112px;
+}
+.foot-care-specialties .section-heading {
+  max-width: 52ch;
+  margin-bottom: 42px;
+}
+.foot-care-feature-list {
+  display: grid;
+  gap: clamp(38px, 7vw, 92px);
+}
+.foot-care-feature {
+  display: grid;
+  grid-template-columns: minmax(16rem, 0.9fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 76px);
+}
+.foot-care-feature > .practice-photo {
+  margin: 0;
+}
+.foot-care-feature > .practice-photo img {
+  min-height: 320px;
+  object-fit: cover;
+}
+.foot-care-feature-french > div:first-child {
+  order: 2;
+}
+.foot-care-feature-french > .comparison {
+  order: 1;
+}
+.foot-care-feature-offerings {
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 0.72fr);
+}
+.foot-care-feature-offerings > div:last-child {
+  padding: clamp(26px, 4vw, 52px);
+  background: var(--accent-soft);
+}
+.foot-care-feature ul {
+  padding-left: 1.2rem;
+  margin: 1.4rem 0 0;
+}
+.foot-care-feature li + li {
+  margin-top: 0.45rem;
+}
+.foot-care-french-comparison {
+  align-items: end;
+}
+.foot-care-french-comparison figure {
+  margin: 0;
+}
+.foot-care-french-comparison .practice-photo {
+  margin: 0;
+}
+.foot-care-french-comparison img {
+  width: 100%;
+  height: auto;
+}
+.foot-care-french-comparison figcaption {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: var(--text-small);
+}
+.foot-care-visits {
+  display: grid;
+  grid-template-columns: minmax(14rem, 0.7fr) minmax(0, 1.3fr);
+  align-items: center;
+  gap: clamp(24px, 7vw, 112px);
+  margin: 0 0 112px;
+  padding: clamp(30px, 5vw, 58px) 0;
+  border-block: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.foot-care-visits p:last-child {
+  max-width: 62ch;
+  margin: 0;
+  color: var(--muted);
+}
+.foot-care-pricing {
+  display: grid;
+  grid-template-columns: minmax(15rem, 0.62fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(30px, 7vw, 112px);
+  margin: 0 0 112px;
+  padding: clamp(30px, 6vw, 76px);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.foot-care-pricing .price-table {
+  margin: 0;
+  min-width: 0;
+}
+.foot-care-appointment {
+  position: relative;
+  margin-inline: calc(-1 * var(--page-layout-inline-padding));
+  margin-bottom: -64px;
+  background: var(--accent);
+  box-shadow: 0 0 0 100vmax var(--accent);
+  clip-path: inset(0 -100vmax);
+  color: var(--on);
+}
+.foot-care-appointment-inner {
+  display: grid;
+  grid-template-columns: minmax(16rem, 0.8fr) minmax(0, 1.2fr);
+  align-items: stretch;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--page-layout-max-width);
+  min-height: 410px;
+  margin-inline: auto;
+  padding-inline: var(--page-layout-inline-padding);
+}
+.foot-care-appointment-image {
+  align-self: center;
+  margin: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.foot-care-appointment-image img {
+  height: 100%;
+  min-height: 410px;
+  object-fit: cover;
+}
+.foot-care-appointment-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(36px, 6vw, 84px);
+}
+.foot-care-appointment-copy .eyebrow,
+.foot-care-appointment-copy .phone {
+  color: var(--on);
+}
+.foot-care-appointment-copy .button {
+  align-self: flex-start;
+  margin-top: 0.5rem;
+  border-color: color-mix(in srgb, var(--on) 65%, transparent);
+  background: transparent;
+  color: var(--on);
+}
+main[data-route='feet'] {
+  padding-bottom: 64px;
+}
+main[data-route='feet'] + footer {
+  position: relative;
+  border-top-color: color-mix(in srgb, var(--accent) 25%, transparent);
+  background: color-mix(in srgb, var(--accent-soft) 38%, var(--bg));
+}
+
 [data-design='natural'] .section h2::after,
 [data-design='natural'] .editorial h2::after {
   display: block;
@@ -1345,6 +1579,30 @@ main[data-route='home'] + footer {
   padding: 14px;
   border-radius: 44% 0 44% 0;
 }
+[data-design='elegance'] .foot-care-introduction {
+  grid-template-columns: minmax(0, 0.78fr) minmax(17rem, 0.7fr);
+}
+[data-design='elegance'] .foot-care-introduction-image {
+  border-radius: 44% 0 44% 0;
+}
+[data-design='elegance'] .foot-care-feature-list {
+  gap: 78px;
+}
+[data-design='elegance'] .foot-care-feature:nth-child(even) {
+  grid-template-columns: minmax(0, 0.78fr) minmax(16rem, 0.85fr);
+}
+[data-design='elegance'] .foot-care-feature-offerings > div:last-child {
+  background: var(--bg);
+  border-block: 1px solid var(--line);
+}
+[data-design='elegance'] .foot-care-pricing {
+  background: var(--bg);
+  box-shadow: none;
+  border-block: 1px solid var(--line);
+}
+[data-design='elegance'] .foot-care-appointment-image {
+  border-radius: 0;
+}
 [data-design='care'] main {
   padding-top: 56px;
 }
@@ -1406,6 +1664,30 @@ main[data-route='home'] + footer {
   background: var(--accent);
   clip-path: none;
 }
+[data-design='care'] .foot-care-introduction,
+[data-design='care'] .foot-care-feature,
+[data-design='care'] .foot-care-pricing {
+  gap: 28px;
+}
+[data-design='care'] .foot-care-introduction,
+[data-design='care'] .foot-care-feature {
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+[data-design='care'] .foot-care-introduction-copy,
+[data-design='care'] .foot-care-feature > div:last-child {
+  padding: clamp(24px, 4vw, 46px);
+}
+[data-design='care'] .foot-care-feature-offerings > div:last-child {
+  background: var(--accent-soft);
+}
+[data-design='care'] .foot-care-pricing {
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+[data-design='care'] .foot-care-appointment-image {
+  border-radius: 0;
+}
 
 @media (max-width: 760px) {
   .trust {
@@ -1451,5 +1733,58 @@ main[data-route='home'] + footer {
   }
   .home-contact .contact {
     padding: 36px var(--page-layout-inline-padding);
+  }
+  .foot-care-introduction,
+  [data-design='elegance'] .foot-care-introduction,
+  .foot-care-feature,
+  [data-design='elegance'] .foot-care-feature:nth-child(even),
+  .foot-care-feature-offerings,
+  .foot-care-visits,
+  .foot-care-pricing,
+  .foot-care-appointment-inner {
+    grid-template-columns: 1fr;
+  }
+  .foot-care-introduction,
+  .foot-care-specialties,
+  .foot-care-specialties + .brace-chapter,
+  .foot-care-visits,
+  .foot-care-pricing {
+    margin-bottom: 64px;
+  }
+  .foot-care-introduction-image img,
+  .foot-care-feature > .practice-photo img {
+    min-height: 0;
+  }
+  .foot-care-feature-french > div:first-child,
+  .foot-care-feature-french > .comparison {
+    order: initial;
+  }
+  .foot-care-feature-offerings > div:last-child,
+  [data-design='care'] .foot-care-introduction-copy,
+  [data-design='care'] .foot-care-feature > div:last-child {
+    padding: 26px;
+  }
+  .foot-care-pricing {
+    gap: 22px;
+    padding: 28px 14px;
+  }
+  .foot-care-pricing .price-table {
+    font-size: clamp(0.75rem, 3.5vw, 1rem);
+  }
+  .foot-care-pricing .price-table tbody th,
+  .foot-care-pricing .price-table tbody td {
+    padding-block: 10px;
+  }
+  .foot-care-appointment {
+    margin-bottom: -40px;
+  }
+  .foot-care-appointment-inner {
+    padding: 0;
+  }
+  .foot-care-appointment-image img {
+    min-height: 250px;
+  }
+  .foot-care-appointment-copy {
+    padding: 38px var(--page-layout-inline-padding);
   }
 }

@@ -1,6 +1,5 @@
 import type { TFunction } from 'i18next';
 
-import BraceTreatment from './BraceTreatment';
 import PracticeImage from './PracticeImage';
 
 /*** Present patient-facing descriptions with the original practice photographs. */
@@ -8,15 +7,10 @@ export default function TreatmentDetails({
   category,
   t,
 }: {
-  category: 'feet' | 'hands' | 'massage';
+  category: 'hands' | 'massage';
   t: TFunction;
 }) {
-  const sections =
-    category === 'feet'
-      ? ['bath', 'paraffin', 'french']
-      : category === 'hands'
-        ? ['classic', 'deluxe', 'short']
-        : ['reflex', 'body'];
+  const sections = category === 'hands' ? ['classic', 'deluxe', 'short'] : ['reflex', 'body'];
   return (
     <section className="treatment-details">
       {sections.map((key) => (
@@ -34,7 +28,6 @@ export default function TreatmentDetails({
           <p>{t(key + 'Text')}</p>
         </article>
       ))}
-      {category === 'feet' && <BraceTreatment t={t} />}
     </section>
   );
 }

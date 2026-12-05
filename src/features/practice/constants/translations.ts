@@ -83,6 +83,8 @@ export const resources = {
       frenchTitle: 'Fuss-French Permanent',
       frenchText:
         'French-Pédicure mit Gel auf gesunden Fussnägeln. Vor der ersten Anwendung wird eine Fusspflege empfohlen.',
+      specializedCare: 'Spezialbehandlungen',
+      furtherFootCare: 'Weitere Angebote der Fusspflege',
       braceTitle: 'Eingewachsene Zehennägel & 3TO-Spangentechnik',
       braceText:
         'Das 3TO-System verwendet eine individuell angepasste, dreiteilige Nagelkorrekturspange, die den Druck an den Nagelrändern reduzieren soll. Die Eignung klären wir persönlich. Bei Entzündungen oder Beschwerden kann eine ärztliche Abklärung notwendig sein.',
@@ -230,6 +232,8 @@ export const resources = {
       frenchTitle: 'Permanent French pedicure',
       frenchText:
         'French pedicure uses gel on healthy toenails. Foot care is recommended before the first application.',
+      specializedCare: 'Specialist treatments',
+      furtherFootCare: 'Further foot care services',
       braceTitle: 'Ingrown toenails & 3TO nail brace technique',
       braceText:
         'The 3TO system uses an individually fitted three-part nail correction brace intended to relieve pressure at the nail edges. Suitability is discussed in person. Inflammation or other symptoms may require medical assessment.',

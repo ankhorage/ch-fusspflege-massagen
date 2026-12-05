@@ -16,31 +16,39 @@ const phases = [
 /*** Explain the 3TO treatment using the original manufacturer illustrations and localized patient information. */
 export default function BraceTreatment({ t }: { t: TFunction }) {
   return (
-    <article className="panel brace-chapter" id="3to">
-      <p className="eyebrow">3TO®</p>
-      <h2>{t('braceTitle')}</h2>
-      <div className="brace-intro">
-        <div>
+    <article className="brace-chapter" id="3to">
+      <header className="brace-chapter-introduction">
+        <div className="brace-intro-copy">
+          <p className="eyebrow">3TO®</p>
+          <h2>{t('braceTitle')}</h2>
           <h3>{t('braceSystemTitle')}</h3>
           <p>{t('braceText')}</p>
           <p>{t('bracePrincipleText')}</p>
           <p className="note">{t('braceQualification')}</p>
         </div>
-        <figure>
+        <figure className="brace-principle">
           <PracticeImage name="3to-principle" alt={t('bracePrincipleCaption')} />
           <figcaption>{t('bracePrincipleCaption')}</figcaption>
         </figure>
-      </div>
-      <h3>{t('braceProcessTitle')}</h3>
-      <div className="brace-phases">
-        {phases.map((phase) => (
-          <BracePhase phase={phase} t={t} />
-        ))}
-      </div>
+      </header>
+      <section className="brace-process" aria-labelledby="brace-process-title">
+        <div className="brace-process-heading">
+          <p className="eyebrow">3TO®</p>
+          <h3 id="brace-process-title">{t('braceProcessTitle')}</h3>
+        </div>
+        <ol className="brace-phases">
+          {phases.map((phase) => (
+            <BracePhase key={phase.key} phase={phase} t={t} />
+          ))}
+        </ol>
+      </section>
       <section className="brace-example">
-        <h3>{t('braceExampleTitle')}</h3>
-        <p>{t('braceExampleText')}</p>
-        <div className="comparison">
+        <div>
+          <p className="eyebrow">3TO®</p>
+          <h3>{t('braceExampleTitle')}</h3>
+          <p>{t('braceExampleText')}</p>
+        </div>
+        <div className="brace-example-comparison">
           <figure>
             <PracticeImage name="3to-example-before" alt={t('braceExampleBefore')} />
             <figcaption>{t('braceExampleBefore')}</figcaption>
@@ -59,7 +67,7 @@ export default function BraceTreatment({ t }: { t: TFunction }) {
 /*** Renders one localized phase of the 3TO treatment process. */
 function BracePhase({ phase, t }: { phase: (typeof phases)[number]; t: TFunction }) {
   return (
-    <section className="brace-phase">
+    <li className="brace-phase">
       <h4>{t(phase.key + 'Title')}</h4>
       <p>{t(phase.key + 'Text')}</p>
       <div className="brace-photos">
@@ -75,6 +83,6 @@ function BracePhase({ phase, t }: { phase: (typeof phases)[number]; t: TFunction
           );
         })}
       </div>
-    </section>
+    </li>
   );
 }

@@ -8,7 +8,7 @@ import PriceTable from './PriceTable';
 import TreatmentDetails from './TreatmentDetails';
 
 type Translation = Awaited<ReturnType<typeof getTranslationAsync>>;
-type TreatmentRoute = Extract<RouteKey, 'feet' | 'hands' | 'massage'>;
+type TreatmentRoute = Extract<RouteKey, 'hands' | 'massage'>;
 
 /*** Render the home page service and practice introduction content. */
 export function HomeContent({ locale, t }: { locale: Locale; t: Translation }) {
@@ -33,8 +33,7 @@ export function TreatmentContent({
   routeKey: TreatmentRoute;
   t: Translation;
 }) {
-  const image =
-    routeKey === 'feet' ? 'pedicure' : routeKey === 'hands' ? 'manicure-detail' : 'massage';
+  const image = routeKey === 'hands' ? 'manicure-detail' : 'massage';
   return (
     <>
       <section className="editorial">
@@ -43,7 +42,6 @@ export function TreatmentContent({
           <h2>{t('prices')}</h2>
           <PriceTable category={routeKey} t={t} />
           <p className="note">{t('note')}</p>
-          {routeKey === 'feet' ? <p>{t('visitsText')}</p> : undefined}
           {booking}
         </div>
       </section>
