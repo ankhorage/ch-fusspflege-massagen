@@ -1,0 +1,120 @@
+.content {
+  display: grid;
+  gap: clamp(28px, 5vw, 64px);
+}
+
+.appointment {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(17rem, 0.85fr);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+  border-radius: var(--radius);
+  background: linear-gradient(120deg, var(--accent-soft), var(--soft));
+  box-shadow: var(--shadow);
+}
+
+.appointmentCopy {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  padding: clamp(30px, 6vw, 78px);
+}
+
+.introduction {
+  max-width: 48ch;
+  color: var(--muted);
+  font-size: var(--text-lead);
+}
+
+.phone {
+  margin: 0.7rem 0 1.1rem;
+  color: var(--accent-strong);
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4.2vw, 3.7rem);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.hours {
+  margin: 0;
+  font-weight: 700;
+}
+
+.appointmentImage {
+  min-height: 100%;
+  margin: 0;
+}
+
+.appointmentImage :global(img) {
+  width: 100%;
+  height: 100%;
+  min-height: 430px;
+  object-fit: cover;
+}
+
+.directions {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 28px;
+  padding: clamp(28px, 5vw, 56px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.address {
+  color: var(--muted);
+  font-size: var(--text-lead);
+  font-style: normal;
+  line-height: 1.65;
+}
+
+.visits {
+  max-width: 66ch;
+  padding-left: clamp(18px, 3vw, 42px);
+  border-left: 4px solid var(--accent);
+}
+
+.visits > p:last-child {
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: var(--text-lead);
+}
+
+:global([data-design='elegance']) .appointment {
+  grid-template-columns: minmax(0, 1.15fr) minmax(17rem, 0.85fr);
+}
+
+:global([data-design='care']) .appointment,
+:global([data-design='care']) .directions {
+  border-radius: 0;
+}
+
+:global([data-design='care']) .appointment {
+  border-width: 1px;
+}
+
+:global([data-design='care']) .directions {
+  border-left: 6px solid var(--accent);
+}
+
+@media (max-width: 760px) {
+  .appointment {
+    grid-template-columns: 1fr;
+  }
+
+  .appointmentCopy {
+    padding: 32px var(--page-layout-inline-padding);
+  }
+
+  .appointmentImage :global(img) {
+    min-height: 270px;
+  }
+
+  .directions {
+    align-items: start;
+    flex-direction: column;
+  }
+}

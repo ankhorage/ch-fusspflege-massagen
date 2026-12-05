@@ -1,10 +1,9 @@
 import Link from 'next/link';
-import type { ReactNode } from 'react';
 
 import { getRouteHref, type Locale, practice } from '../constants/catalogue';
 import type { getTranslationAsync } from '../getTranslationAsync';
-export { GiftContent } from './GiftContent';
 import PracticeImage from './PracticeImage';
+export { GiftContent } from './GiftContent';
 import PriceTable from './PriceTable';
 
 type Translation = Awaited<ReturnType<typeof getTranslationAsync>>;
@@ -33,21 +32,6 @@ export function PricesContent({ t }: { t: Translation }) {
       ))}
       <p className="note">{t('note')}</p>
     </div>
-  );
-}
-
-/*** Render telephone contact details and the practice photograph. */
-export function ContactContent({ locale, t }: { locale: Locale; t: Translation }) {
-  return (
-    <>
-      <ContactDetails t={t} />
-      <section className="section mt-8">
-        <PracticeImage
-          name="contact"
-          alt={locale === 'de' ? 'Fussbad mit Blüten' : 'Foot bath with flowers'}
-        />
-      </section>
-    </>
   );
 }
 
