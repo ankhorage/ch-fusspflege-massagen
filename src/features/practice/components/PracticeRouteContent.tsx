@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 
 import { getRouteHref, type Locale, practice, type RouteKey } from '../constants/catalogue';
 import type { getTranslationAsync } from '../getTranslationAsync';
+export { GiftContent } from './GiftContent';
 import PracticeImage from './PracticeImage';
 import PriceTable from './PriceTable';
 import TreatmentDetails from './TreatmentDetails';
@@ -145,22 +146,6 @@ export function ContactContent({ locale, t }: { locale: Locale; t: Translation }
         />
       </section>
     </>
-  );
-}
-
-/*** Render the gift voucher call to action. */
-export function GiftContent({ booking, t }: { booking: ReactNode; t: Translation }) {
-  return (
-    <section className="editorial">
-      <div className="art portrait">
-        <div className="voucher">
-          <small>Barbara Seitz</small>
-          <strong>{t('giftCard')}</strong>
-          <span>{t('giftSubtitle')}</span>
-        </div>
-      </div>
-      <div>{booking}</div>
-    </section>
   );
 }
 
