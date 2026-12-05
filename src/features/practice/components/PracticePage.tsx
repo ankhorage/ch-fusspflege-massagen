@@ -4,6 +4,8 @@ import type { ReactNode } from 'react';
 import { getRouteHref, type Locale, practice, type RouteKey } from '../constants/catalogue';
 import type { PageHeroConfig } from '../constants/pageHero';
 import type { getTranslationAsync } from '../getTranslationAsync';
+import { createPracticeStructuredData } from '../../seo/createPracticeStructuredData';
+import { getSearchConfiguration } from '../../seo/getSearchConfiguration';
 import Controls from './Controls';
 import PageHero, { type PageHeroSlide } from './PageHero';
 import { PhoneLink } from './PhoneLink';
@@ -25,8 +27,13 @@ export function PracticePage({
   t: Translation;
 }) {
   const booking = <AppointmentLink label={t('book')} />;
+  const structuredData = createPracticeStructuredData(getSearchConfiguration().canonicalOrigin);
   return (
     <>
+      <script
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        type="application/ld+json"
+      />
       <a className="skip" href="#main">
         {t('skipToContent')}
       </a>

@@ -3,6 +3,7 @@ import { expect, test } from 'bun:test';
 import { createRobotsMetadata } from './createRobotsMetadata';
 import { createSitemapMetadata } from './createSitemapMetadata';
 import { createSiteMetadata } from './createSiteMetadata';
+import { createPracticeStructuredData } from './createPracticeStructuredData';
 
 test('keeps crawler access closed until the explicit launch configuration is enabled', () => {
   const configuration = { indexable: false };
@@ -11,6 +12,17 @@ test('keeps crawler access closed until the explicit launch configuration is ena
     rules: { userAgent: '*', disallow: '/' },
   });
   expect(createSitemapMetadata(configuration)).toEqual([]);
+});
+
+test('uses only factual local-business structured data without ratings or medical classification', () => {
+  const data = createPracticeStructuredData('https://example.ch');
+  expect(data).toMatchObject({
+    '@type': 'LocalBusiness',
+    url: 'https://example.ch',
+    telephone: '079 310 30 11',
+  });
+  expect(data).not.toHaveProperty('aggregateRating');
+  expect(data).not.toHaveProperty('openingHours');
 });
 
 test('builds canonical and reciprocal language metadata from one localized route', () => {

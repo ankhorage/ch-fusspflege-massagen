@@ -149,6 +149,13 @@ query diagnostics, and CrUX/Google's Core Web Vitals reporting for field p75
 data once traffic qualifies. Looker Studio is optional and needs an
 owner-authorized data source; no custom reporting or tracking is configured.
 
+## WU09 — Local-business structured data
+
+The site emits `LocalBusiness` JSON-LD using the verified practice name,
+address, phone number, canonical URL when configured, and the three visible
+service categories. It intentionally omits medical subtype claims, hours,
+ratings, reviews, and invented service-area data.
+
 ### Search intent research
 
 The local intent terms below are content hypotheses derived from the verified
