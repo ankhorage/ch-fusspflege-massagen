@@ -65,7 +65,6 @@ function HomeServices({ locale, t }: { locale: Locale; t: Translation }) {
               className="practice-photo service-teaser-image"
             />
             <div className="service-teaser-copy">
-              <p className="eyebrow">{t(key)}</p>
               <h3>{t(key)}</h3>
               <p>{t(key + 'Text')}</p>
               <strong>{t('more')} ↗</strong>

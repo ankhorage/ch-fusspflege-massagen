@@ -175,6 +175,15 @@ function PracticeFooter({ locale, t }: { locale: Locale; t: Translation }) {
           </Link>
         ))}
       </div>
+      <div className="footer-bottom">
+        <p>© {new Date().getFullYear()} Barbara Seitz</p>
+        <p>
+          Design &amp; development by{' '}
+          <a href="https://ankhorage.com/">
+            <strong>ankhorage.com</strong>
+          </a>
+        </p>
+      </div>
     </footer>
   );
 }
