@@ -204,12 +204,12 @@ changed for this work unit.
 
 Use this identity consistently, and do not infer missing profile data:
 
-| Field | Verified value |
-| --- | --- |
-| Business name | Barbara Seitz |
-| Address | Römerhofstrasse 32, 8542 Wiesendangen, Switzerland |
-| Telephone | 079 310 30 11 |
-| Services represented by the site | Foot care, manicure, massage |
+| Field                            | Verified value                                     |
+| -------------------------------- | -------------------------------------------------- |
+| Business name                    | Barbara Seitz                                      |
+| Address                          | Römerhofstrasse 32, 8542 Wiesendangen, Switzerland |
+| Telephone                        | 079 310 30 11                                      |
+| Services represented by the site | Foot care, manicure, massage                       |
 
 The site does not evidence opening hours, a medical business classification,
 ratings, service-area boundaries, or a final customer-domain URL. Those fields
@@ -235,3 +235,70 @@ must remain absent until the owner supplies verified information.
 Search Console impressions, local-pack visibility, profile completeness,
 citations, reviews, and production indexing are therefore **deferred to A5**
 and unverified by this repository.
+
+## WU12 — Final local validation
+
+### Deterministic route and indexing checks
+
+On 5 December 2026, a locally built production candidate with the deliberate
+test-only values `SEO_INDEXING_ENABLED=true`, `VERCEL_ENV=production`, and
+`NEXT_PUBLIC_SITE_URL=https://example.ch` was checked across all 20 localized
+routes. Each returned `200` with exactly one H1, a unique localized title and
+description, canonical URL, three reciprocal language alternates, Open Graph
+metadata, and LocalBusiness JSON-LD. The candidate sitemap contains exactly
+those 20 URLs and robots allows crawling. `/de/hausbesuche` and
+`/en/home-visits` returned their expected `308` redirects; an unknown route
+returned `404`.
+
+The same local build without those variables remained fail-closed: page
+metadata was `noindex, nofollow`, robots disallowed `/`, and the sitemap
+contained zero URLs. This validates the production configuration locally; it
+does not enable public indexing.
+
+The canonical unit suite now asserts the closed gate, factual structured data,
+the 20-entry enabled sitemap, and unique title/description plus reciprocal
+canonical metadata for every localized route. This repository has no
+repository-owned durable browser SEO runner. The relevant dependency is the
+canonical Devtools-managed CI/Doctor path; no managed workflow was changed.
+
+### Accessibility and interaction
+
+Local browser inspection confirmed semantic landmarks, keyboard-focusable
+controls, visible focus styling, and contrast through Lighthouse. The hero
+keeps its existing ZORA Carousel and now exposes a localized pause/resume
+button with pressed state. A real browser click changed the German label from
+`Karussell anhalten` to `Karussell fortsetzen`. Under emulated
+`prefers-reduced-motion: reduce`, the carousel did not advance during a
+seven-second observation. The control uses the published ZORA `paused` and
+`reducedMotion` props; no ZORA source change is required.
+
+### Sequential Lighthouse measurements
+
+Lighthouse 13.7.0 measured the local production candidate sequentially using
+the recorded mobile configuration (simulated mobile, 4x CPU slowdown and
+1,638.4 Kbps throughput) and the corresponding Lighthouse desktop preset.
+These are lab observations, not CrUX or INP field data.
+
+| Route and profile | Performance | Accessibility | Best practices | SEO |     LCP | Lab TBT |   CLS |
+| ----------------- | ----------: | ------------: | -------------: | --: | ------: | ------: | ----: |
+| `/de` mobile      |          96 |           100 |             96 | 100 | 2.812 s |   64 ms | 0.004 |
+| `/en` mobile      |          96 |           100 |             96 | 100 | 2.738 s |   56 ms | 0.004 |
+| `/de` desktop     |         100 |           100 |             96 | 100 | 0.644 s |    0 ms | 0.004 |
+| `/en` desktop     |         100 |           100 |             96 | 100 | 0.645 s |    0 ms | 0.004 |
+
+The previous mobile baseline was Performance 66, Accessibility 100, Best
+Practices 96, SEO 66, LCP 2.9 s, TBT 2,260 ms, and CLS 0.004. TBT is now below
+the 200 ms lab goal, but it is not real-user INP. Lighthouse attributes the
+remaining mobile main-thread work to Next.js/ZORA client chunks, while the LCP
+element is the preloaded hero image. Its reported LCP breakdown has only
+4–40 ms TTFB, 14 ms image load, and roughly 150–162 ms element-render delay;
+the remaining score variation is local lab timing. The two mobile LCP readings
+remain above the 2.5 s goal and are therefore not claimed as met.
+
+Best Practices remains 96 because the browser requests `/favicon.ico` and the
+site has no owner-approved favicon asset. No placeholder brand asset was
+invented. This is the only failing Best Practices audit in these local reports.
+The 90+ performance target is met in the sequential scores; the 100 Best
+Practices and <= 2.5 s mobile LCP targets remain unmet pending an approved
+favicon and repeatable production-host evidence. No upstream ZORA change is
+currently justified by the measured 56–64 ms lab TBT.

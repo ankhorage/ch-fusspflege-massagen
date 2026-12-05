@@ -40,6 +40,7 @@ export function PracticePage({
       <PracticeHeader booking={booking} locale={locale} routeKey={routeKey} t={t} />
       <PageHero
         description={heroConfig.descriptionKey ? t(heroConfig.descriptionKey) : undefined}
+        playbackLabels={{ pause: t('pauseCarousel'), resume: t('resumeCarousel') }}
         slides={localizeHeroSlides(heroConfig, t)}
         title={t(heroConfig.titleKey)}
       >

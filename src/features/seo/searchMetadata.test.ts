@@ -1,9 +1,10 @@
 import { expect, test } from 'bun:test';
 
+import { getRouteHref, routes } from '../practice/constants/catalogue';
+import { createPracticeStructuredData } from './createPracticeStructuredData';
 import { createRobotsMetadata } from './createRobotsMetadata';
 import { createSitemapMetadata } from './createSitemapMetadata';
 import { createSiteMetadata } from './createSiteMetadata';
-import { createPracticeStructuredData } from './createPracticeStructuredData';
 
 test('keeps crawler access closed until the explicit launch configuration is enabled', () => {
   const configuration = { indexable: false };
@@ -58,4 +59,33 @@ test('lists exactly the twenty localized canonical routes for an enabled custome
     rules: { userAgent: '*', allow: '/' },
     sitemap: 'https://example.ch/sitemap.xml',
   });
+});
+
+test('keeps every localized route uniquely described and reciprocally canonical', () => {
+  const configuration = { canonicalOrigin: 'https://example.ch', indexable: true };
+  const metadata = routes.flatMap((route) =>
+    (['de', 'en'] as const).map((locale) =>
+      createSiteMetadata({
+        configuration,
+        locale,
+        routeKey: route.key,
+        routePath: {
+          de: getRouteHref('de', route.key),
+          en: getRouteHref('en', route.key),
+        },
+      }),
+    ),
+  );
+
+  const titles = metadata.map((entry) => entry.title);
+  const descriptions = metadata.map((entry) => entry.description);
+
+  expect(metadata).toHaveLength(20);
+  expect(new Set(titles).size).toBe(20);
+  expect(new Set(descriptions).size).toBe(20);
+  expect(
+    metadata.every((entry) =>
+      Boolean(entry.alternates?.canonical && entry.alternates.languages?.['de-CH']),
+    ),
+  ).toBe(true);
 });
