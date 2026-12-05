@@ -6,12 +6,7 @@ import { AboutContent } from './AboutContent';
 import FootCareContent from './FootCareContent';
 import ManicureContent from './ManicureContent';
 import MassageContent from './MassageContent';
-import {
-  ContactContent,
-  GiftContent,
-  HomeContent,
-  PricesContent,
-} from './PracticeRouteContent';
+import { ContactContent, GiftContent, HomeContent, PricesContent } from './PracticeRouteContent';
 import Reveal from './Reveal';
 
 type Translation = Awaited<ReturnType<typeof getTranslationAsync>>;

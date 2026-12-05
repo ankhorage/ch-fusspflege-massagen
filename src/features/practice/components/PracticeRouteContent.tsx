@@ -1,11 +1,9 @@
 import Link from 'next/link';
-import type { ReactNode } from 'react';
 
 import { getRouteHref, type Locale, practice } from '../constants/catalogue';
 import type { getTranslationAsync } from '../getTranslationAsync';
-export { GiftContent } from './GiftContent';
 import PracticeImage from './PracticeImage';
-import PriceTable from './PriceTable';
+export { GiftContent } from './GiftContent';
 
 type Translation = Awaited<ReturnType<typeof getTranslationAsync>>;
 /*** Render the home page service and practice introduction content. */
@@ -21,20 +19,7 @@ export function HomeContent({ locale, t }: { locale: Locale; t: Translation }) {
   );
 }
 
-/*** Render all three treatment price summaries. */
-export function PricesContent({ t }: { t: Translation }) {
-  return (
-    <div className="duo">
-      {(['feet', 'hands', 'massage'] as const).map((category) => (
-        <section className="panel" key={category}>
-          <h2>{t(category)}</h2>
-          <PriceTable category={category} t={t} />
-        </section>
-      ))}
-      <p className="note">{t('note')}</p>
-    </div>
-  );
-}
+export { PricesContent } from './PricesContent';
 
 /*** Render telephone contact details and the practice photograph. */
 export function ContactContent({ locale, t }: { locale: Locale; t: Translation }) {
