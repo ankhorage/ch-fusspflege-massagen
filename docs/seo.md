@@ -129,6 +129,18 @@ interactive hero boundary and retains the existing published ZORA API; without
 an observed user-facing interaction defect, splitting or replacing it would be
 speculative and risks the required image-only behavior.
 
+## WU07 — Layout stability
+
+The baseline mobile Lighthouse run measured CLS at 0.004. The existing layout
+reserves intrinsic image dimensions, has a fixed responsive hero height, and
+uses local font preloads. The narrow breakpoint fixes the hero at 360 px rather
+than allowing late content sizing. The existing reduced-motion query disables
+CSS animation and transitions.
+
+No CLS regression was observed that would justify changing the selected designs
+or the merged stable hero overlay. A field CLS p75 remains unverified until the
+customer domain receives real-user traffic.
+
 ### Search intent research
 
 The local intent terms below are content hypotheses derived from the verified
