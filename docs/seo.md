@@ -115,6 +115,20 @@ No owner-approved Open Graph card or favicon source was supplied. The metadata
 surface is prepared to attach such approved assets later, but this work does
 not invent brand imagery or reuse treatment photographs as social cards.
 
+## WU06 — Interaction, scripts and third parties
+
+FID is a retired field metric; INP is the relevant responsiveness measure.
+The baseline's 2,260 ms Total Blocking Time is a lab proxy, not an INP result.
+No field INP dataset is available for this preview.
+
+The runtime inventory contains Next.js, the published ZORA carousel/runtime,
+`next-themes`, and the local practice application. There are no analytics,
+tag-manager, advertising, chat, map embed, or other third-party network
+scripts in the rendered application. The carousel is the only significant
+interactive hero boundary and retains the existing published ZORA API; without
+an observed user-facing interaction defect, splitting or replacing it would be
+speculative and risks the required image-only behavior.
+
 ### Search intent research
 
 The local intent terms below are content hypotheses derived from the verified
