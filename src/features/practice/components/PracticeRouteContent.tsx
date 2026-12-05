@@ -1,16 +1,13 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 
-import { getRouteHref, type Locale, practice, type RouteKey } from '../constants/catalogue';
+import { getRouteHref, type Locale, practice } from '../constants/catalogue';
 import type { getTranslationAsync } from '../getTranslationAsync';
 export { GiftContent } from './GiftContent';
 import PracticeImage from './PracticeImage';
 import PriceTable from './PriceTable';
-import TreatmentDetails from './TreatmentDetails';
 
 type Translation = Awaited<ReturnType<typeof getTranslationAsync>>;
-type TreatmentRoute = Extract<RouteKey, 'hands' | 'massage'>;
-
 /*** Render the home page service and practice introduction content. */
 export function HomeContent({ locale, t }: { locale: Locale; t: Translation }) {
   return (
@@ -20,33 +17,6 @@ export function HomeContent({ locale, t }: { locale: Locale; t: Translation }) {
       <HomeIntroduction locale={locale} t={t} />
       <HomePanels locale={locale} t={t} />
       <HomeContact t={t} />
-    </>
-  );
-}
-
-/*** Render the treatment overview and details for one service category. */
-export function TreatmentContent({
-  booking,
-  routeKey,
-  t,
-}: {
-  booking: ReactNode;
-  routeKey: TreatmentRoute;
-  t: Translation;
-}) {
-  const image = routeKey === 'hands' ? 'manicure-detail' : 'massage';
-  return (
-    <>
-      <section className="editorial">
-        <PracticeImage name={image} alt={t(routeKey)} className="practice-photo detail-photo" />
-        <div>
-          <h2>{t('prices')}</h2>
-          <PriceTable category={routeKey} t={t} />
-          <p className="note">{t('note')}</p>
-          {booking}
-        </div>
-      </section>
-      <TreatmentDetails category={routeKey} t={t} />
     </>
   );
 }

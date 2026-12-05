@@ -65,8 +65,8 @@ function PageHeroCarousel({
       exitDurationMs={800}
       initialScale={1.06}
       animateOnMount={false}
-      showArrows={hasMultipleSlides}
-      showIndicators={hasMultipleSlides}
+      showArrows={false}
+      showIndicators={false}
       showProgress={hasMultipleSlides}
       controlsStyle={{ zIndex: 2 }}
       indicatorsStyle={{ zIndex: 2 }}
