@@ -141,6 +141,14 @@ No CLS regression was observed that would justify changing the selected designs
 or the merged stable hero overlay. A field CLS p75 remains unverified until the
 customer domain receives real-user traffic.
 
+## WU08 — Monitoring plan
+
+No telemetry is added by this repository. At launch, the owner should use
+PageSpeed Insights for repeatable lab checks, Search Console for indexing and
+query diagnostics, and CrUX/Google's Core Web Vitals reporting for field p75
+data once traffic qualifies. Looker Studio is optional and needs an
+owner-authorized data source; no custom reporting or tracking is configured.
+
 ### Search intent research
 
 The local intent terms below are content hypotheses derived from the verified
