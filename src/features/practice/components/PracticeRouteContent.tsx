@@ -19,23 +19,6 @@ export function HomeContent({ locale, t }: { locale: Locale; t: Translation }) {
   );
 }
 
-export { PricesContent } from './PricesContent';
-
-/*** Render telephone contact details and the practice photograph. */
-export function ContactContent({ locale, t }: { locale: Locale; t: Translation }) {
-  return (
-    <>
-      <ContactDetails t={t} />
-      <section className="section mt-8">
-        <PracticeImage
-          name="contact"
-          alt={locale === 'de' ? 'Fussbad mit Blüten' : 'Foot bath with flowers'}
-        />
-      </section>
-    </>
-  );
-}
-
 /*** Render the home-page practice assurances. */
 function HomeTrust({ t }: { t: Translation }) {
   return (
