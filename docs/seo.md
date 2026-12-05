@@ -156,6 +156,15 @@ address, phone number, canonical URL when configured, and the three visible
 service categories. It intentionally omits medical subtype claims, hours,
 ratings, reviews, and invented service-area data.
 
+## WU10 — Local content and routes
+
+The existing localized foot-care, manicure, massage, contact, price, and
+about routes cover the genuine service intents already verified in the source.
+Wiesendangen is represented as the practice location, and home visits remain a
+service discussion rather than an invented geographic landing-page program.
+No doorway pages, surrounding-area claims, route additions, price edits, or
+medical-copy changes were made.
+
 ### Search intent research
 
 The local intent terms below are content hypotheses derived from the verified
