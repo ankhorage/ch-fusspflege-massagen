@@ -3,13 +3,14 @@ import type { ReactNode } from 'react';
 import type { Locale, RouteKey } from '../constants/catalogue';
 import type { getTranslationAsync } from '../getTranslationAsync';
 import FootCareContent from './FootCareContent';
+import ManicureContent from './ManicureContent';
+import MassageContent from './MassageContent';
 import {
   AboutContent,
   ContactContent,
   GiftContent,
   HomeContent,
   PricesContent,
-  TreatmentContent,
 } from './PracticeRouteContent';
 import Reveal from './Reveal';
 
@@ -34,9 +35,8 @@ export function PracticePageContent({
 function routeContent(routeKey: RouteKey, locale: Locale, t: Translation, booking: ReactNode) {
   if (routeKey === 'home') return <HomeContent locale={locale} t={t} />;
   if (routeKey === 'feet') return <FootCareContent booking={booking} t={t} />;
-  if (routeKey === 'hands' || routeKey === 'massage') {
-    return <TreatmentContent booking={booking} routeKey={routeKey} t={t} />;
-  }
+  if (routeKey === 'hands') return <ManicureContent booking={booking} t={t} />;
+  if (routeKey === 'massage') return <MassageContent booking={booking} t={t} />;
   if (routeKey === 'prices') return <PricesContent t={t} />;
   if (routeKey === 'about') return <AboutContent booking={booking} locale={locale} t={t} />;
   if (routeKey === 'contact') return <ContactContent locale={locale} t={t} />;
