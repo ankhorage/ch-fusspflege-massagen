@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 
 import { practice } from '../constants/catalogue';
 import styles from './MassageContent.module.css';
+import { PhoneLink } from './PhoneLink';
 import PracticeImage from './PracticeImage';
 import PriceTable from './PriceTable';
 
@@ -114,9 +115,7 @@ function MassageAppointment({ booking, t }: { booking: ReactNode; t: TFunction }
             <br />
             {practice.town}
           </p>
-          <a className="phone" href={practice.tel}>
-            {practice.phone}
-          </a>
+          <PhoneLink className="phone" />
           {booking}
         </div>
       </div>

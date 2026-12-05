@@ -164,6 +164,43 @@ footer,
   gap: 20px;
   padding-block: 18px;
 }
+.header-preferences,
+.header-controls,
+.locale-navigation {
+  display: flex;
+  align-items: center;
+}
+.header-preferences {
+  gap: 12px;
+}
+.header-controls {
+  gap: 6px;
+}
+.header-control {
+  display: grid;
+  width: 38px;
+  min-width: 38px;
+  height: 38px;
+  padding: 8px;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--line) 88%, transparent);
+  border-radius: calc(var(--radius) + 2px);
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+.header-control:hover {
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+.header-control svg {
+  width: 100%;
+  height: 100%;
+}
 .brand {
   display: flex;
   align-items: center;
@@ -267,24 +304,6 @@ header nav {
 .navigation-sublist a {
   display: block;
   padding: 8px 10px;
-}
-.preview {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-  padding: 8px max(20px, calc((100% - 1168px) / 2));
-  font-size: 0.78rem;
-  font-family: var(--font-body);
-  background: var(--soft);
-}
-select {
-  background: var(--surface);
-  color: var(--ink);
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  padding: 4px;
 }
 .button {
   display: inline-flex;
@@ -593,10 +612,17 @@ main {
   padding: clamp(24px, 5vw, 60px);
 }
 .phone {
-  display: block;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
   font-size: clamp(1.6rem, 3vw, 2.5rem);
   font-weight: bold;
   margin-bottom: 15px;
+}
+.phone-icon {
+  flex: 0 0 auto;
+  width: 1em;
+  height: 1em;
 }
 .page-title {
   max-width: 850px;
@@ -709,6 +735,9 @@ footer p {
     flex-wrap: wrap;
     gap: 10px;
   }
+  .header-preferences {
+    margin-left: auto;
+  }
   .header-inner > .button {
     width: 100%;
   }
@@ -785,6 +814,36 @@ footer p {
   }
   .contact {
     align-items: start;
+  }
+}
+@media (max-width: 420px) {
+  .header-inner {
+    align-items: flex-start;
+    padding-inline: 16px;
+  }
+  .brand {
+    gap: 8px;
+  }
+  .brand-icon {
+    width: 36px;
+    height: 36px;
+  }
+  .brand strong {
+    font-size: 1.25rem;
+  }
+  .brand small {
+    font-size: 0.63rem;
+  }
+  .header-preferences {
+    gap: 8px;
+  }
+  .header-control {
+    width: 36px;
+    min-width: 36px;
+    height: 36px;
+  }
+  .locale-navigation {
+    gap: 8px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

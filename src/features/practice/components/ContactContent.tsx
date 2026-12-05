@@ -1,6 +1,7 @@
-import { type Locale, practice } from '../constants/catalogue';
+import { practice } from '../constants/catalogue';
 import type { getTranslationAsync } from '../getTranslationAsync';
 import styles from './ContactContent.module.css';
+import { PhoneLink } from './PhoneLink';
 import PracticeImage from './PracticeImage';
 
 type Translation = Awaited<ReturnType<typeof getTranslationAsync>>;
@@ -9,7 +10,7 @@ const directionsHref =
   'https://www.google.com/maps/search/?api=1&query=R%C3%B6merhofstrasse+32+8542+Wiesendangen';
 
 /*** Render the route-local appointment, address, and directions composition. */
-export default function ContactContent({ locale, t }: { locale: Locale; t: Translation }) {
+export default function ContactContent({ t }: { t: Translation }) {
   return (
     <div className={styles.content}>
       <section className={styles.appointment} aria-labelledby="contact-appointment-heading">
@@ -17,14 +18,12 @@ export default function ContactContent({ locale, t }: { locale: Locale; t: Trans
           <p className="eyebrow">{t('book')}</p>
           <h2 id="contact-appointment-heading">{practice.name}</h2>
           <p className={styles.introduction}>{t('contactText')}</p>
-          <a className={styles.phone} href={practice.tel}>
-            {practice.phone}
-          </a>
+          <PhoneLink className={styles.phone} />
           <p className={styles.hours}>{t('hours')}</p>
         </div>
         <PracticeImage
           name="contact"
-          alt={locale === 'de' ? 'Fussbad mit Blüten' : 'Foot bath with flowers'}
+          alt={t('footBathImage')}
           className={styles.appointmentImage}
         />
       </section>

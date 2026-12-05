@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 
 import { getRouteHref, type Locale, navigation, type RouteKey } from '../constants/catalogue';
 
-type NavigationLabel =
+export type NavigationLabel =
   'treatments' | 'feet' | 'hands' | 'massage' | 'prices' | 'gifts' | 'about' | 'contact';
 
 /*** Render an accessible hierarchical practice navigation for every viewport. */
@@ -13,10 +13,14 @@ export default function PracticeNavigation({
   locale,
   currentRoute,
   labels,
+  menuLabel,
+  navigationLabel,
 }: {
   locale: Locale;
   currentRoute: RouteKey;
   labels: ReadonlyMap<NavigationLabel, string>;
+  menuLabel: string;
+  navigationLabel: string;
 }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isTreatmentsOpen, setIsTreatmentsOpen] = useState(false);
@@ -26,7 +30,7 @@ export default function PracticeNavigation({
   useNavigationDismissal(navigationRef, treatmentsButtonRef, setIsMenuOpen, setIsTreatmentsOpen);
 
   return (
-    <nav ref={navigationRef} aria-label={locale === 'de' ? 'Hauptnavigation' : 'Main navigation'}>
+    <nav ref={navigationRef} aria-label={navigationLabel}>
       <button
         aria-controls="main-navigation-list"
         aria-expanded={isMenuOpen}
@@ -34,7 +38,7 @@ export default function PracticeNavigation({
         onClick={() => setIsMenuOpen((isOpen) => !isOpen)}
         type="button"
       >
-        {locale === 'de' ? 'Menü' : 'Menu'}
+        {menuLabel}
       </button>
       <NavigationList
         currentRoute={currentRoute}
