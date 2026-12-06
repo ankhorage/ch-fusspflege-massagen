@@ -29,7 +29,7 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@ankhorage/devtools": "^2.12.22",
+    "@ankhorage/devtools": "^2.14.9",
     "@ankhorage/doctor": "^0.15.35",
     "@ankhorage/paradox": "^0.7.0",
     "@tailwindcss/postcss": "^4.3.5",
