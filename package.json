@@ -20,7 +20,7 @@
     "typecheck": "bun run check-types"
   },
   "dependencies": {
-    "@ankhorage/zora": "28.8.0",
+    "@ankhorage/zora": "28.12.2",
     "i18next": "^25.0.0",
     "motion": "^12.23.0",
     "next": "^16.3.8",
@@ -30,8 +30,8 @@
   },
   "devDependencies": {
     "@ankhorage/devtools": "^2.12.22",
-    "@ankhorage/doctor": "^0.15.28",
-    "@ankhorage/paradox": "^0.6.2",
+    "@ankhorage/doctor": "^0.15.35",
+    "@ankhorage/paradox": "^0.7.0",
     "@tailwindcss/postcss": "^4.3.5",
     "tailwindcss": "^4.3.5",
     "typescript": "~6.0.3",
