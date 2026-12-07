@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 
+import { createPracticeStructuredData } from '../../seo/createPracticeStructuredData';
+import { getSearchConfiguration } from '../../seo/getSearchConfiguration';
 import { getRouteHref, type Locale, practice, type RouteKey } from '../constants/catalogue';
 import type { PageHeroConfig } from '../constants/pageHero';
 import type { getTranslationAsync } from '../getTranslationAsync';
@@ -25,14 +27,19 @@ export function PracticePage({
   t: Translation;
 }) {
   const booking = <AppointmentLink label={t('book')} />;
+  const structuredData = createPracticeStructuredData(getSearchConfiguration().canonicalOrigin);
   return (
     <>
+      <script type="application/ld+json">
+        {JSON.stringify(structuredData).replaceAll('<', '\\u003c')}
+      </script>
       <a className="skip" href="#main">
         {t('skipToContent')}
       </a>
       <PracticeHeader booking={booking} locale={locale} routeKey={routeKey} t={t} />
       <PageHero
         description={heroConfig.descriptionKey ? t(heroConfig.descriptionKey) : undefined}
+        playbackLabels={{ pause: t('pauseCarousel'), resume: t('resumeCarousel') }}
         slides={localizeHeroSlides(heroConfig, t)}
         title={t(heroConfig.titleKey)}
       >

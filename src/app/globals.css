@@ -1173,6 +1173,35 @@ footer p {
 .page-hero-carousel {
   z-index: 0;
 }
+.page-hero-playback {
+  position: absolute;
+  z-index: 2;
+  right: clamp(20px, 5vw, 76px);
+  bottom: 20px;
+  display: grid;
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  place-items: center;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  border: 1px solid color-mix(in srgb, var(--line) 88%, transparent);
+  border-radius: calc(var(--radius) + 2px);
+  cursor: pointer;
+}
+.page-hero-playback svg {
+  width: 20px;
+  height: 20px;
+}
+.page-hero-playback:hover {
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+.page-hero-playback:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 3px;
+}
 .page-hero-overlay {
   z-index: 1;
   display: grid;
