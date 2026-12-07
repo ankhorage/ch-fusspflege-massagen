@@ -5,6 +5,79 @@ import { createPracticeStructuredData } from './createPracticeStructuredData';
 import { createRobotsMetadata } from './createRobotsMetadata';
 import { createSitemapMetadata } from './createSitemapMetadata';
 import { createSiteMetadata } from './createSiteMetadata';
+import { getSearchConfiguration } from './getSearchConfiguration';
+
+test.each([
+  [{}, false],
+  [
+    {
+      SEO_INDEXING_ENABLED: 'false',
+      VERCEL_ENV: 'production',
+      NEXT_PUBLIC_SITE_URL: 'https://example.ch',
+    },
+    false,
+  ],
+  [
+    {
+      SEO_INDEXING_ENABLED: 'true',
+      VERCEL_ENV: 'preview',
+      NEXT_PUBLIC_SITE_URL: 'https://example.ch',
+    },
+    false,
+  ],
+  [
+    {
+      SEO_INDEXING_ENABLED: 'true',
+      VERCEL_ENV: 'production',
+      NEXT_PUBLIC_SITE_URL: 'http://example.ch',
+    },
+    false,
+  ],
+  [
+    {
+      SEO_INDEXING_ENABLED: 'true',
+      VERCEL_ENV: 'production',
+      NEXT_PUBLIC_SITE_URL: 'https://example.ch/path',
+    },
+    false,
+  ],
+  [
+    {
+      SEO_INDEXING_ENABLED: 'true',
+      VERCEL_ENV: 'production',
+      NEXT_PUBLIC_SITE_URL: 'https://practice.vercel.app',
+    },
+    false,
+  ],
+  [
+    {
+      SEO_INDEXING_ENABLED: 'true',
+      VERCEL_ENV: 'production',
+      NEXT_PUBLIC_SITE_URL: 'https://ch-fusspflege-massagen-git-feature-ankhorage.vercel.app',
+    },
+    false,
+  ],
+  [
+    {
+      SEO_INDEXING_ENABLED: 'true',
+      VERCEL_ENV: 'production',
+      NEXT_PUBLIC_SITE_URL: 'https://example.ch',
+    },
+    true,
+  ],
+])('makes the indexing decision fail closed for %o', (environment, indexable) => {
+  expect(getSearchConfiguration(environment).indexable).toBe(indexable);
+});
+
+test('normalizes the explicitly enabled verified customer origin', () => {
+  expect(
+    getSearchConfiguration({
+      SEO_INDEXING_ENABLED: 'true',
+      VERCEL_ENV: 'production',
+      NEXT_PUBLIC_SITE_URL: 'https://example.ch',
+    }),
+  ).toEqual({ canonicalOrigin: 'https://example.ch', indexable: true });
+});
 
 test('keeps crawler access closed until the explicit launch configuration is enabled', () => {
   const configuration = { indexable: false };

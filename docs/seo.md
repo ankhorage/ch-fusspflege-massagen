@@ -43,12 +43,22 @@ Indexing requires all of the following at build time:
 1. `SEO_INDEXING_ENABLED=true`;
 2. `VERCEL_ENV=production`; and
 3. `NEXT_PUBLIC_SITE_URL` set to a pathless HTTPS origin that is not a
-   `vercel.app` host.
+   `vercel.app` host; and
+4. the canonical customer domain verified and attached to the Vercel project.
 
-Until all three are deliberately configured for the verified customer domain,
+Until all four are deliberately configured for the verified customer domain,
 all deployments emit a disallow-all robots document, pages emit
 `noindex, nofollow`, and the sitemap is empty. The current preview has none of
 these launch variables and remains non-indexable.
+
+Environment variables alone do not identify the responding host: a Vercel
+production deployment can answer on project aliases as well as the customer
+domain. When the gate is enabled, the Next.js `proxy.ts` keeps all static
+rendering intact and redirects any non-canonical page, robots, or sitemap host
+to `NEXT_PUBLIC_SITE_URL` at the Vercel edge. The proxy does not render pages
+or make metadata request-time; it only enforces the host before the static
+response is served. Preview environments remain fail-closed and are never
+redirected by this production-only enforcement.
 
 The existing permanent redirects remain part of the route contract:
 
@@ -184,9 +194,19 @@ customer domain is verified and its owners grant the appropriate read access.
 
 ### Known launch dependencies
 
-- Confirm the canonical customer-domain URL and the allowed indexable host.
-- Verify the deployed customer domain before changing the production index
-  gate; never expose a Vercel or other preview host to indexing.
+- Confirm the canonical customer-domain URL and the sole allowed indexable
+  host. Vercel must verify and attach that domain to this project before the
+  production gate is enabled.
+- Configure `NEXT_PUBLIC_SITE_URL` to exactly that HTTPS origin and set
+  `SEO_INDEXING_ENABLED=true` only in Vercel Production; keep it absent or
+  false in Preview and Development. `VERCEL_ENV` must be `production`.
+- Before enabling the gate, verify each production alias (`foot.ankhorage.com`,
+  `fuss.ankhorage.com`, the project `vercel.app` alias, and any new alias)
+  returns a permanent redirect to the equivalent canonical customer-domain
+  URL, including `/robots.txt` and `/sitemap.xml`. Verify the canonical host
+  serves the intended 20-entry sitemap, crawlable robots directive, and
+  indexable page metadata. This is an A5 launch gate; no Vercel, DNS, or
+  indexing setting was changed by this work.
 - Supply owner-approved Google Business Profile, Search Console, authentic
   citation, review, and service-area information before external setup.
 - Use production field data only after enough real-user traffic exists; lab
@@ -255,9 +275,10 @@ metadata was `noindex, nofollow`, robots disallowed `/`, and the sitemap
 contained zero URLs. This validates the production configuration locally; it
 does not enable public indexing.
 
-The canonical unit suite now asserts the closed gate, factual structured data,
-the 20-entry enabled sitemap, and unique title/description plus reciprocal
-canonical metadata for every localized route. This repository has no
+The canonical unit suite now asserts missing, disabled, preview, invalid, and
+Vercel-alias index gates; the explicit customer-origin decision; factual
+structured data; the 20-entry enabled sitemap; and unique title/description
+plus reciprocal canonical metadata for every localized route. This repository has no
 repository-owned durable browser SEO runner. The relevant dependency is the
 canonical Devtools-managed CI/Doctor path; no managed workflow was changed.
 
@@ -265,11 +286,12 @@ canonical Devtools-managed CI/Doctor path; no managed workflow was changed.
 
 Local browser inspection confirmed semantic landmarks, keyboard-focusable
 controls, visible focus styling, and contrast through Lighthouse. The hero
-keeps its existing ZORA Carousel and now exposes a localized pause/resume
-button with pressed state. A real browser click changed the German label from
-`Karussell anhalten` to `Karussell fortsetzen`. Under emulated
-`prefers-reduced-motion: reduce`, the carousel did not advance during a
-seven-second observation. The control uses the published ZORA `paused` and
+keeps its existing ZORA Carousel. On multi-image routes without a reduced
+motion preference, its localized outline icon button accurately pauses or
+resumes effective autoplay and exposes its pressed state. On single-image,
+no-image, and reduced-motion routes, no playback control is rendered. Under
+emulated `prefers-reduced-motion: reduce`, the carousel did not advance during
+a seven-second observation. The control uses the published ZORA `paused` and
 `reducedMotion` props; no ZORA source change is required.
 
 ### Sequential Lighthouse measurements
@@ -286,8 +308,12 @@ These are lab observations, not CrUX or INP field data.
 | `/de` desktop     |         100 |           100 |             96 | 100 | 0.644 s |    0 ms | 0.004 |
 | `/en` desktop     |         100 |           100 |             96 | 100 | 0.645 s |    0 ms | 0.004 |
 
-The previous mobile baseline was Performance 66, Accessibility 100, Best
-Practices 96, SEO 66, LCP 2.9 s, TBT 2,260 ms, and CLS 0.004. TBT is now below
+The previous mobile baseline used Lighthouse 13.0.1, while these final
+measurements used Lighthouse 13.7.0. The baseline was preview `noindex`, and
+the final local candidate was indexable, so their SEO scores are not directly
+comparable and no exact causal performance improvement is claimed. The previous
+mobile baseline was Performance 66, Accessibility 100, Best Practices 96, SEO
+66, LCP 2.9 s, TBT 2,260 ms, and CLS 0.004. TBT is now below
 the 200 ms lab goal, but it is not real-user INP. Lighthouse attributes the
 remaining mobile main-thread work to Next.js/ZORA client chunks, while the LCP
 element is the preloaded hero image. Its reported LCP breakdown has only

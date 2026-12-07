@@ -48,7 +48,7 @@ export default function PageHero({
           </ZoraProvider>
         </div>
       )}
-      {hasMultipleSlides && (
+      {hasMultipleSlides && !prefersReducedMotion && (
         <PageHeroPlayback
           isPaused={isPaused}
           labels={playbackLabels}
@@ -79,9 +79,34 @@ function PageHeroPlayback({
   onToggle: () => void;
 }) {
   return (
-    <button aria-pressed={isPaused} className="page-hero-playback" onClick={onToggle} type="button">
-      {isPaused ? labels.resume : labels.pause}
+    <button
+      aria-label={isPaused ? labels.resume : labels.pause}
+      aria-pressed={isPaused}
+      className="page-hero-playback"
+      onClick={onToggle}
+      title={isPaused ? labels.resume : labels.pause}
+      type="button"
+    >
+      {isPaused ? <PlayIcon /> : <PauseIcon />}
     </button>
+  );
+}
+
+/*** Render the outline icon for resuming automatic hero playback. */
+function PlayIcon() {
+  return (
+    <svg aria-hidden="true" fill="none" viewBox="0 0 24 24">
+      <path d="m9 7 8 5-8 5V7Z" stroke="currentColor" strokeLinejoin="round" strokeWidth="1.75" />
+    </svg>
+  );
+}
+
+/*** Render the outline icon for pausing automatic hero playback. */
+function PauseIcon() {
+  return (
+    <svg aria-hidden="true" fill="none" viewBox="0 0 24 24">
+      <path d="M9 7v10M15 7v10" stroke="currentColor" strokeLinecap="round" strokeWidth="1.75" />
+    </svg>
   );
 }
 

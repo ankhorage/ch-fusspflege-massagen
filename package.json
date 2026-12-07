@@ -9,6 +9,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "test": "bun test",
     "check-types": "tsc --noEmit",
     "lint": "ankhorage-eslint . --max-warnings=0",
     "format": "ankhorage-prettier --write .",
