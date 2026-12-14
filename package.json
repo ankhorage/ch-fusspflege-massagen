@@ -30,7 +30,7 @@
   },
   "devDependencies": {
     "@ankhorage/devtools": "^2.17.3",
-    "@ankhorage/doctor": "^0.15.41",
+    "@ankhorage/doctor": "^0.16.0",
     "@ankhorage/paradox": "^0.7.6",
     "@tailwindcss/postcss": "^4.3.5",
     "tailwindcss": "^4.3.5",
