@@ -23,7 +23,7 @@
     "@ankhorage/zora": "32.9.2",
     "i18next": "^27.2.13",
     "motion": "^15.0.3",
-    "next": "^16.5.2",
+    "next": "^16.5.3",
     "next-themes": "^0.4.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
