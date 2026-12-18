@@ -6,7 +6,7 @@
       "name": "ch-fusspflege-massagen",
       "dependencies": {
         "@ankhorage/zora": "33.1.3",
-        "i18next": "^27.2.14",
+        "i18next": "^27.2.15",
         "motion": "^15.0.3",
         "next": "^16.5.3",
         "next-themes": "^0.4.6",
@@ -1484,7 +1484,7 @@
 
     "hyphenate-style-name": ["hyphenate-style-name@1.1.0", "", {}, "sha512-WDC/ui2VVRrz3jOVi+XtjqkDjiVjTtFaAGiW37k6b+ohyQ5wYDOGkvCZa8+H0nx3gyvv0+BST9xuOgIyGQ00gw=="],
 
-    "i18next": ["i18next@27.2.14", "", { "peerDependencies": { "typescript": "^5 || ^6 || ^7" }, "optionalPeers": ["typescript"] }, "sha512-STe0SKBQ3NwnVHl3kT4sDl/EnHc2NFgmAGk7igx1kGIpFMSRaatui7PY1rf8wGd3mZBAmmyTb1rEHrU/VhkIHg=="],
+    "i18next": ["i18next@27.2.15", "", { "peerDependencies": { "typescript": "^5 || ^6 || ^7" }, "optionalPeers": ["typescript"] }, "sha512-DugSlmNSb3gaEa7Hm+DZgAJGx8D6U35fadkAbVHTwxL6JGOPX3yS7QfkAFwxzThl2xOoVk1CSRdaLazQ7wm+Ww=="],
 
     "ignore": ["ignore@7.0.17", "", {}, "sha512-0c3zcBRlWmcKhcIQWckzkYncJRv5HHB8O32wO/FcWL8DDXWDJgiEF6SX9ThbTv5h/eZ+xJK+VvDjjQ+cQJhp3Q=="],
 
