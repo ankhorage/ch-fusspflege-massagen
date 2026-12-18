@@ -20,7 +20,7 @@
     "typecheck": "bun run check-types"
   },
   "dependencies": {
-    "@ankhorage/zora": "33.1.5",
+    "@ankhorage/zora": "33.2.0",
     "i18next": "^27.2.15",
     "motion": "^15.0.3",
     "next": "^16.5.3",
