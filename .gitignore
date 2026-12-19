@@ -4,3 +4,5 @@ node_modules/
 *.tsbuildinfo
 .env*
 next-env.d.ts
+.eslintcache
+node_modules/.cache/prettier/.prettier-cache
