@@ -6,17 +6,18 @@
   "description": "Bilingual practice website in Wiesendangen.",
   "packageManager": "bun@1.4.5",
   "scripts": {
-    "dev": "next dev",
     "build": "next build",
-    "start": "next start",
     "check-types": "tsc --noEmit",
-    "lint": "ankhorage-eslint . --max-warnings=0",
-    "format": "ankhorage-prettier --write .",
-    "format:check": "ankhorage-prettier --check .",
-    "knip:check": "ankhorage-knip",
-    "doctor": "ankhorage-doctor",
+    "dev": "next dev",
+    "devtools:fallow:check": "ankh devtools fallow check",
+    "devtools:format:apply": "ankh devtools format apply",
+    "devtools:format:check": "ankh devtools format check",
+    "devtools:knip:check": "ankh devtools knip check",
+    "devtools:lint:apply": "ankh devtools lint apply",
+    "devtools:lint:check": "ankh devtools lint check",
     "docs": "paradox",
-    "lint:fix": "ankhorage-eslint . --fix --max-warnings=0",
+    "doctor": "ankhorage-doctor",
+    "start": "next start",
     "typecheck": "bun run check-types"
   },
   "dependencies": {
@@ -35,9 +36,9 @@
     "@tailwindcss/postcss": "^4.3.5",
     "tailwindcss": "^4.3.5",
     "typescript": "~6.0.3",
+    "@types/bun": "^1.4.5",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
-    "@types/react-dom": "^19.3.0",
-    "@types/bun": "^1.4.5"
+    "@types/react-dom": "^19.3.0"
   }
 }
